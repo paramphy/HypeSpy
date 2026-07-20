@@ -543,3 +543,300 @@ test suite.
 The project has now moved beyond prototype code.
 
 The architecture has been established and future development will focus on expanding functionality while preserving a stable and maintainable API suitable for open-source release and publication on PyPI.
+
+
+# HyperspectralSpy Development Notebook
+
+**Date:** 20 July 2026
+
+## Project Status
+
+Today's work focused on expanding the core capabilities of HyperspectralSpy and establishing the software architecture for future development. The library is now progressing from a collection of analysis utilities into a structured and maintainable scientific Python package.
+
+---
+
+# Version Milestone
+
+Current development target:
+
+**HyperspectralSpy v0.1**
+
+This version establishes the core framework of the library, including data handling, visualization, statistical analysis, preprocessing, and the initial software testing infrastructure.
+
+---
+
+# Features Implemented
+
+## Core Improvements
+
+### HyperspectralCube
+
+Implemented a deep copy functionality using Python's `copy.deepcopy()`.
+
+```python
+cube2 = cube.copy()
+```
+
+The copied object is completely independent from the original cube, making it suitable for immutable preprocessing operations.
+
+---
+
+## Analysis Module
+
+Completed the statistical analysis module.
+
+Implemented:
+
+- Mean
+- Standard Deviation
+- Minimum
+- Maximum
+- Median
+- Percentile
+
+Public API:
+
+```python
+cube.analysis.mean()
+
+cube.analysis.std()
+
+cube.analysis.min()
+
+cube.analysis.max()
+
+cube.analysis.median()
+
+cube.analysis.percentile(95)
+```
+
+All methods were verified against NumPy implementations.
+
+---
+
+## Preprocessing Module
+
+Created the preprocessing framework.
+
+Current structure:
+
+```
+preprocessing/
+│
+├── __init__.py
+├── processor.py
+├── normalize.py
+├── crop.py
+├── clip.py
+└── smooth.py (planned)
+```
+
+### Implemented
+
+#### Normalize
+
+Implemented Min-Max normalization.
+
+```python
+cube2 = cube.preprocess.normalize()
+```
+
+Features:
+
+- Returns a new cube
+- Original cube remains unchanged
+- Data scaled between 0 and 1
+- Metadata preserved
+
+---
+
+#### Crop
+
+Implemented multidimensional cropping.
+
+Supports:
+
+```python
+cube.preprocess.crop(
+    lines=(100,400),
+    samples=(50,300),
+    bands=(20,120)
+)
+```
+
+Features:
+
+- Spatial cropping
+- Spectral cropping
+- Automatic wavelength vector update
+- Returns new cube
+
+---
+
+#### Clip
+
+Implemented intensity clipping.
+
+```python
+cube.preprocess.clip(
+    min=0,
+    max=1
+)
+```
+
+Supports:
+
+- Lower limit
+- Upper limit
+- Validation of clipping limits
+- Immutable processing
+
+---
+
+# Current Library Structure
+
+```
+HyperspectralSpy
+│
+├── IO
+│
+├── Core
+│
+├── Visualization
+│   ├── band
+│   ├── rgb
+│   └── spectrum
+│
+├── Analysis
+│   └── statistics
+│
+└── Preprocessing
+    ├── normalize
+    ├── crop
+    ├── clip
+    └── smooth (planned)
+```
+
+---
+
+# Software Quality
+
+A major focus today was introducing automated software testing.
+
+## Pytest
+
+Successfully installed pytest.
+
+Verified:
+
+- pytest installation
+- test discovery
+- passing tests
+- failing tests
+- command line execution
+
+First successful tests were executed using
+
+```bash
+pytest
+```
+
+This marks the beginning of adopting professional software engineering practices within the project.
+
+---
+
+# Future Testing Structure
+
+Planned project layout:
+
+```
+tests/
+│
+├── conftest.py
+├── test_cube.py
+├── test_plot.py
+├── test_analysis.py
+├── test_normalize.py
+├── test_crop.py
+├── test_clip.py
+└── data/
+```
+
+Testing philosophy:
+
+- Test the public API
+- Compare statistical methods against NumPy
+- Verify preprocessing returns independent cube objects
+- Preserve metadata throughout processing
+- Build tests before adding new features
+
+---
+
+# Continuous Integration
+
+Planning has begun for GitHub Actions.
+
+Future workflow:
+
+```
+Push to GitHub
+        ↓
+GitHub Actions
+        ↓
+Install package
+        ↓
+Run pytest
+        ↓
+Automatic validation
+```
+
+This will provide continuous integration for every future commit.
+
+---
+
+# Lessons Learned
+
+Today's work highlighted the importance of designing software for long-term maintainability rather than only implementing features.
+
+Key architectural principles adopted:
+
+- Immutable preprocessing operations
+- Modular package structure
+- Consistent public API
+- Automated testing
+- Future continuous integration
+
+These principles will support future expansion into advanced hyperspectral analysis, machine learning, and self-driving laboratory workflows.
+
+---
+
+# Next Development Session
+
+Primary objectives:
+
+1. Learn pytest fixtures (`conftest.py`)
+2. Build the first real HyperspectralSpy test suite
+3. Test:
+   - HyperspectralCube
+   - Analysis
+   - Preprocessing
+4. Configure GitHub Actions
+5. Establish automated continuous integration
+
+Feature development (e.g., smoothing and advanced preprocessing) will resume after the testing infrastructure is complete.
+
+---
+
+# Summary
+
+Today's session marked an important transition in the development of HyperspectralSpy.
+
+The library now includes:
+
+- Core data structures
+- Visualization
+- Statistical analysis
+- Fundamental preprocessing
+- Initial automated testing
+
+The next phase will focus on software quality, reproducibility, and continuous integration before expanding the analytical capabilities of the library.
