@@ -89,17 +89,17 @@ def test_normalize_does_not_modify_original(cube):
 @pytest.mark.parametrize(
     "crop_kwargs",
     [
-        dict(lines=(0, 100)),
-        dict(samples=(0, 100)),
-        dict(bands=(0, 50)),
+        dict(lines=(0, 10)),
+        dict(samples=(0, 10)),
+        dict(bands=(0, 5)),
         dict(
-            lines=(0, 100),
-            samples=(0, 100),
+            lines=(0, 10),
+            samples=(0, 10),
         ),
         dict(
-            lines=(0, 100),
-            samples=(0, 100),
-            bands=(0, 50),
+            lines=(0, 10),
+            samples=(0, 10),
+            bands=(0, 5),
         ),
     ],
 )
@@ -117,12 +117,12 @@ def test_crop_reduces_shape(cube):
     Crop dimensions should be correct.
     """
     cropped = cube.preprocess.crop(
-        lines=(0, 100),
-        samples=(0, 200),
-        bands=(0, 50),
+        lines=(0, 10),
+        samples=(0, 10),
+        bands=(0, 5),
     )
 
-    assert cropped.shape == (100, 200, 50)
+    assert cropped.shape == (10, 10, 5)
 
 
 def test_crop_preserves_original(cube):
@@ -132,7 +132,7 @@ def test_crop_preserves_original(cube):
     original = cube.data.copy()
 
     cube.preprocess.crop(
-        lines=(0, 100),
+        lines=(0, 10),
     )
 
     npt.assert_array_equal(

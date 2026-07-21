@@ -13,7 +13,7 @@ def test_complete_workflow(cube):
 
     mean = cube.analysis.mean()
 
-    fig, ax = cube.plot.band(20)
+    fig, ax = cube.plot.band(2)
 
     assert mean >= 0
 
@@ -38,8 +38,8 @@ def test_analysis_after_normalization(cube):
 def test_crop_then_analysis(cube):
 
     cropped = cube.preprocess.crop(
-        lines=(0, 100),
-        samples=(0, 100),
+        lines=(0, 5),
+        samples=(0, 5),
     )
 
     mean = cropped.analysis.mean()
@@ -47,8 +47,8 @@ def test_crop_then_analysis(cube):
     assert mean >= 0
 
     assert cropped.shape == (
-        100,
-        100,
+        5,
+        5,
         cube.shape[2],
     )
 
@@ -56,11 +56,11 @@ def test_crop_then_analysis(cube):
 def test_crop_then_plot(cube):
 
     cropped = cube.preprocess.crop(
-        lines=(0, 100),
-        samples=(0, 100),
+        lines=(0, 10),
+        samples=(0, 10),
     )
 
-    fig, ax = cropped.plot.band(10)
+    fig, ax = cropped.plot.band(5)
 
     assert fig is not None
 
@@ -84,15 +84,15 @@ def test_copy_independent_workflow(cube):
 def test_full_processing_pipeline(cube):
 
     result = cube.preprocess.normalize().preprocess.crop(
-        lines=(100, 300),
-        samples=(100, 300),
+        lines=(5, 15),
+        samples=(10, 20),
     )
 
     mean = result.analysis.mean()
 
     assert result.shape == (
-        200,
-        200,
+        10,
+        10,
         cube.shape[2],
     )
 
