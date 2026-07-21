@@ -7,10 +7,10 @@ preprocessing interface for a HyperspectralCube.
 
 from __future__ import annotations
 
-from .crop import crop
+from .geometric import clip, crop, flip, resize, rotate
 from .normalize import normalize
+from .spectral import gaussian, median, moving_average, savitzky_golay, smooth
 
-# from .clip import clip
 # from .smooth import smooth
 
 
@@ -41,16 +41,15 @@ class CubeProcessor:
         """
         return normalize(self._cube, *args, **kwargs)
 
-    # def clip(self, *args, **kwargs):
-    #    """
-    #    Clip intensity values.
-    #
-    #    Returns
-    #    -------
-    #    HyperspectralCube
-    #        Clipped copy of the cube.
-    #    """
-    #    return clip(self._cube, *args, **kwargs)
+    def clip(self, *args, **kwargs):
+        """
+        Clip intensity values.
+            Returns
+        -------
+        HyperspectralCube
+            Clipped copy of the cube.
+        """
+        return clip(self._cube, *args, **kwargs)
 
     # ------------------------------------------------------------------
     # Spatial operations
@@ -66,6 +65,24 @@ class CubeProcessor:
             Cropped copy of the cube.
         """
         return crop(self._cube, *args, **kwargs)
+
+    def flip(self, *args, **kwargs):
+        """
+        Flip the hyperspectral cube.
+        """
+        return flip(self._cube, *args, **kwargs)
+
+    def rotate(self, *args, **kwargs):
+        """
+        Rotate the hyperspectral cube.
+        """
+        return rotate(self._cube, *args, **kwargs)
+
+    def resize(self, *args, **kwargs):
+        """
+        Resize the hyperspectral cube.
+        """
+        return resize(self._cube, *args, **kwargs)
 
     # ------------------------------------------------------------------
     # Filtering
@@ -85,6 +102,40 @@ class CubeProcessor:
     # ------------------------------------------------------------------
     # Representation
     # ------------------------------------------------------------------
+
+    # --------------------------------------------------
+    # Spectral operations
+    # --------------------------------------------------
+
+    def smooth(self, *args, **kwargs):
+        """
+        Smooth spectra of the hyperspectral cube.
+        """
+        return smooth(self._cube, *args, **kwargs)
+
+    def gaussian(self, *args, **kwargs):
+        """
+        Apply Gaussian smoothing to the hyperspectral cube.
+        """
+        return gaussian(self._cube, *args, **kwargs)
+
+    def median(self, *args, **kwargs):
+        """
+        Apply median smoothing to the hyperspectral cube.
+        """
+        return median(self._cube, *args, **kwargs)
+
+    def moving_average(self, *args, **kwargs):
+        """
+        Apply moving average smoothing to the hyperspectral cube.
+        """
+        return moving_average(self._cube, *args, **kwargs)
+
+    def savitzky_golay(self, *args, **kwargs):
+        """
+        Apply Savitzky-Golay smoothing to the hyperspectral cube.
+        """
+        return savitzky_golay(self._cube, *args, **kwargs)
 
     def __repr__(self):
 

@@ -631,3 +631,14 @@ class HyperspectralCube:
         >>> cube.preprocess.clip()
         """
         return self._preprocess
+
+    def _new_from_data(self, data):
+        """
+        Create a new HyperspectralCube preserving metadata.
+        """
+        return HyperspectralCube(
+            data=data,
+            wavelengths=self.wavelengths.copy(),
+            metadata=self.metadata.copy(),
+            name=self.name,
+        )
