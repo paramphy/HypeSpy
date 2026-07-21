@@ -18,8 +18,6 @@ import numpy as np
 from hyperspectralspy.core import HyperspectralCube
 
 from .base import BaseReader
-from .exceptions import InvalidHeaderError, MissingFileError
-from .models import ENVIHeader
 from .constants import ENVI_DTYPE_MAP, SUPPORTED_INTERLEAVES
 from .exceptions import (
     FileFormatError,
@@ -28,6 +26,7 @@ from .exceptions import (
     UnsupportedDataTypeError,
     UnsupportedInterleaveError,
 )
+from .models import ENVIHeader
 
 
 class ENVIReader(BaseReader):
@@ -114,9 +113,9 @@ class ENVIReader(BaseReader):
         )
 
         return HyperspectralCube(
-        data=data,
-        wavelengths=header.wavelengths,
-        metadata=metadata,
+            data=data,
+            wavelengths=header.wavelengths,
+            metadata=metadata,
         )
 
     def _find_files(self) -> None:
@@ -147,8 +146,7 @@ class ENVIReader(BaseReader):
 
             else:
                 raise MissingFileError(
-                    f"No ENVI binary file found for "
-                    f"'{self.header_file.name}'."
+                    f"No ENVI binary file found for " f"'{self.header_file.name}'."
                 )
 
         # ---------------------------------------------------------
@@ -161,10 +159,7 @@ class ENVIReader(BaseReader):
             self.header_file = self.filename.with_suffix(".hdr")
 
             if not self.header_file.exists():
-                raise MissingFileError(
-                    f"Header file '{self.header_file.name}' "
-                    "was not found."
-                )
+                raise MissingFileError(f"Header file '{self.header_file.name}' " "was not found.")
 
         # ---------------------------------------------------------
         # Unsupported extension
@@ -182,10 +177,7 @@ class ENVIReader(BaseReader):
         # ---------------------------------------------------------
 
         if not self.binary_file.exists():
-            raise MissingFileError(
-                f"Binary file '{self.binary_file.name}' "
-                "was not found."
-            )
+            raise MissingFileError(f"Binary file '{self.binary_file.name}' " "was not found.")
 
         self.dataset_name = self.header_file.stem
 
@@ -203,9 +195,7 @@ class ENVIReader(BaseReader):
         metadata = self._parse_header(text)
 
         try:
-            wavelengths = self._parse_wavelengths(
-                metadata.pop("wavelength")
-            )
+            wavelengths = self._parse_wavelengths(metadata.pop("wavelength"))
 
             header = ENVIHeader(
                 lines=int(metadata.pop("lines")),
@@ -220,15 +210,13 @@ class ENVIReader(BaseReader):
             )
 
         except KeyError as exc:
-            raise InvalidHeaderError(
-                f"Missing required ENVI header field: {exc.args[0]}"
-            ) from exc
+            raise InvalidHeaderError(f"Missing required ENVI header field: {exc.args[0]}") from exc
 
         except ValueError as exc:
             raise InvalidHeaderError(str(exc)) from exc
 
         return header
-    
+
     def _parse_header(self, text: str) -> dict[str, str]:
         """
         Parse an ENVI header into a dictionary.
@@ -251,11 +239,7 @@ class ENVIReader(BaseReader):
 
             line = line.strip()
 
-            if (
-                not line
-                or line.startswith(";")
-                or "=" not in line
-            ):
+            if not line or line.startswith(";") or "=" not in line:
                 continue
 
             key, value = line.split("=", 1)
@@ -271,19 +255,17 @@ class ENVIReader(BaseReader):
                         value += "\n" + next(lines).strip()
 
                     except StopIteration as exc:
-                        raise InvalidHeaderError(
-                            "Unterminated brace-delimited value."
-                        ) from exc
+                        raise InvalidHeaderError("Unterminated brace-delimited value.") from exc
 
                 value = value[1:-1].strip()
 
             metadata[key] = value
 
         return metadata
-    
+
     def _parse_wavelengths(
-    self,
-    value: str,
+        self,
+        value: str,
     ) -> np.ndarray:
         """
         Parse wavelength values from an ENVI header.
@@ -299,22 +281,16 @@ class ENVIReader(BaseReader):
             Wavelength values.
         """
         try:
-            wavelengths = [
-                float(item.strip())
-                for item in value.split(",")
-                if item.strip()
-            ]
+            wavelengths = [float(item.strip()) for item in value.split(",") if item.strip()]
 
         except ValueError as exc:
-            raise InvalidHeaderError(
-                "Unable to parse wavelength values."
-            ) from exc
+            raise InvalidHeaderError("Unable to parse wavelength values.") from exc
 
         return np.asarray(
             wavelengths,
             dtype=np.float64,
         )
-    
+
     def _validate_header(self, header: ENVIHeader) -> None:
         """
         Validate an ENVI header.
@@ -336,36 +312,25 @@ class ENVIReader(BaseReader):
             If the interleave format is not supported.
         """
         if header.lines <= 0:
-            raise InvalidHeaderError(
-                "'lines' must be greater than zero."
-            )
+            raise InvalidHeaderError("'lines' must be greater than zero.")
 
         if header.samples <= 0:
-            raise InvalidHeaderError(
-                "'samples' must be greater than zero."
-            )
+            raise InvalidHeaderError("'samples' must be greater than zero.")
 
         if header.bands <= 0:
-            raise InvalidHeaderError(
-                "'bands' must be greater than zero."
-            )
+            raise InvalidHeaderError("'bands' must be greater than zero.")
 
         if header.interleave not in SUPPORTED_INTERLEAVES:
-            raise UnsupportedInterleaveError(
-                f"Unsupported interleave '{header.interleave}'."
-            )
+            raise UnsupportedInterleaveError(f"Unsupported interleave '{header.interleave}'.")
 
         if header.data_type not in ENVI_DTYPE_MAP:
-            raise UnsupportedDataTypeError(
-                f"Unsupported ENVI data type {header.data_type}."
-            )
+            raise UnsupportedDataTypeError(f"Unsupported ENVI data type {header.data_type}.")
 
         if len(header.wavelengths) != header.bands:
             raise InvalidHeaderError(
-                "Number of wavelengths does not match "
-                "the number of spectral bands."
+                "Number of wavelengths does not match " "the number of spectral bands."
             )
-        
+
     def _read_binary(self, header: ENVIHeader) -> np.ndarray:
         """
         Read the ENVI binary file.
@@ -386,9 +351,7 @@ class ENVIReader(BaseReader):
         FileFormatError
             If the binary data is inconsistent with the header.
         """
-        dtype = np.dtype(
-            ENVI_DTYPE_MAP[header.data_type]
-        )
+        dtype = np.dtype(ENVI_DTYPE_MAP[header.data_type])
 
         if header.byte_order == 1:
             dtype = dtype.newbyteorder(">")
@@ -401,16 +364,11 @@ class ENVIReader(BaseReader):
             offset=header.header_offset,
         )
 
-        expected_size = (
-            header.lines
-            * header.samples
-            * header.bands
-        )
+        expected_size = header.lines * header.samples * header.bands
 
         if data.size != expected_size:
             raise FileFormatError(
-                "Binary file size does not match "
-                "the dimensions specified in the ENVI header."
+                "Binary file size does not match " "the dimensions specified in the ENVI header."
             )
 
         if header.interleave == "bil":
@@ -448,7 +406,7 @@ class ENVIReader(BaseReader):
             )
 
         return data
-    
+
     @property
     def shape(self) -> tuple[int, int, int]:
         """
@@ -466,7 +424,7 @@ class ENVIReader(BaseReader):
         """
         header = self._read_header()
         return header.shape
-    
+
     @property
     def wavelengths(self) -> np.ndarray:
         """

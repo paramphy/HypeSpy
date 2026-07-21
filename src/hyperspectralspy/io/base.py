@@ -60,6 +60,4 @@ class BaseReader(ABC):
         For most readers this will eventually be a
         ``HyperspectralCube`` instance.
         """
-        raise NotImplementedError(
-            "Subclasses must implement the 'read()' method."
-        )
+        raise NotImplementedError("Subclasses must implement the 'read()' method.")

@@ -56,18 +56,10 @@ def clip(
     """
 
     if min is None and max is None:
-        raise ValueError(
-            "At least one of 'min' or 'max' must be specified."
-        )
+        raise ValueError("At least one of 'min' or 'max' must be specified.")
 
-    if (
-        min is not None
-        and max is not None
-        and min > max
-    ):
-        raise ValueError(
-            "'min' cannot be greater than 'max'."
-        )
+    if min is not None and max is not None and min > max:
+        raise ValueError("'min' cannot be greater than 'max'.")
 
     new_cube = cube.copy()
 

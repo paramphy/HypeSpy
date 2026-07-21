@@ -53,17 +53,14 @@ def plot_band(
     """
 
     if band < 0 or band >= cube.bands:
-        raise IndexError(
-            f"Band index {band} is out of range "
-            f"(0-{cube.bands - 1})."
-        )
+        raise IndexError(f"Band index {band} is out of range " f"(0-{cube.bands - 1}).")
 
     image = cube.band(band)
 
     created_axes = False
 
     if ax is None:
-        _, ax = plt.subplots(figsize=figsize)
+        fig, ax = plt.subplots(figsize=figsize)
         created_axes = True
 
     im = ax.imshow(
@@ -90,6 +87,6 @@ def plot_band(
 
     if created_axes:
         plt.tight_layout()
-        plt.show()
+        # plt.show()
 
-    return ax
+    return fig, ax

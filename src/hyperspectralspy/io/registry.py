@@ -12,7 +12,6 @@ implementation details.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Type
 
 from .base import BaseReader
 from .envi import ENVIReader
@@ -35,12 +34,12 @@ class ReaderRegistry:
 
     def __init__(self) -> None:
         """Initialize an empty registry."""
-        self._readers: dict[str, Type[BaseReader]] = {}
+        self._readers: dict[str, type[BaseReader]] = {}
 
     def register(
         self,
         extensions: str | list[str] | tuple[str, ...],
-        reader: Type[BaseReader],
+        reader: type[BaseReader],
     ) -> None:
         """
         Register a reader for one or more file extensions.
@@ -62,7 +61,7 @@ class ReaderRegistry:
     def get_reader(
         self,
         filename: str | Path,
-    ) -> Type[BaseReader]:
+    ) -> type[BaseReader]:
         """
         Return the appropriate reader for a dataset.
 
@@ -88,9 +87,7 @@ class ReaderRegistry:
             return self._readers[suffix]
 
         except KeyError as exc:
-            raise ValueError(
-                f"No reader is registered for '{suffix}'."
-            ) from exc
+            raise ValueError(f"No reader is registered for '{suffix}'.") from exc
 
     @property
     def supported_extensions(self) -> tuple[str, ...]:

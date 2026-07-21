@@ -65,16 +65,10 @@ def plot_spectrum(
     """
 
     if line < 0 or line >= cube.lines:
-        raise IndexError(
-            f"Line index {line} is out of range "
-            f"(0-{cube.lines-1})."
-        )
+        raise IndexError(f"Line index {line} is out of range " f"(0-{cube.lines-1}).")
 
     if sample < 0 or sample >= cube.samples:
-        raise IndexError(
-            f"Sample index {sample} is out of range "
-            f"(0-{cube.samples-1})."
-        )
+        raise IndexError(f"Sample index {sample} is out of range " f"(0-{cube.samples-1}).")
 
     spectrum = cube.spectrum(line, sample)
 
@@ -88,7 +82,7 @@ def plot_spectrum(
     created_axes = False
 
     if ax is None:
-        _, ax = plt.subplots(figsize=figsize)
+        fig, ax = plt.subplots(figsize=figsize)
         created_axes = True
 
     ax.plot(
@@ -115,6 +109,6 @@ def plot_spectrum(
 
     if created_axes:
         plt.tight_layout()
-        plt.show()
+        # plt.show()
 
-    return ax
+    return fig, ax

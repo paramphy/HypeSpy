@@ -61,18 +61,14 @@ def normalize(
     """
 
     if axis is not None:
-        raise NotImplementedError(
-            "Axis-based normalization is not implemented yet."
-        )
+        raise NotImplementedError("Axis-based normalization is not implemented yet.")
 
     method = method.lower()
 
     if method == "minmax":
         return _minmax(cube)
 
-    raise ValueError(
-        f"Unknown normalization method '{method}'."
-    )
+    raise ValueError(f"Unknown normalization method '{method}'.")
 
 
 def _minmax(cube):

@@ -17,11 +17,11 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-import copy
 
-from hyperspectralspy.visualization import CubePlotter
 from hyperspectralspy.analysis import CubeAnalyzer
 from hyperspectralspy.preprocessing import CubeProcessor
+from hyperspectralspy.visualization import CubePlotter
+
 
 class HyperspectralCube:
     """
@@ -55,17 +55,14 @@ class HyperspectralCube:
         self._validate_wavelengths(data, wavelengths)
         self._validate_metadata(metadata)
 
-        self._data = data
-        self._wavelengths = (
-            None
-            if wavelengths is None
-            else np.asarray(wavelengths, dtype=float)
-        )
+        self._data = np.asarray(data)
+        self._wavelengths = None if wavelengths is None else np.asarray(wavelengths, dtype=float)
 
         self._metadata = {} if metadata is None else dict(metadata)
         self._name = "Unnamed Cube" if name is None else str(name)
         self._analysis = CubeAnalyzer(self)
         self._preprocess = CubeProcessor(self)
+        self._plot = CubePlotter(self)
 
     # ------------------------------------------------------------------
     # Validation
@@ -77,15 +74,10 @@ class HyperspectralCube:
         Validate hyperspectral data.
         """
         if not isinstance(data, np.ndarray):
-            raise TypeError(
-                "Data must be a NumPy ndarray."
-            )
+            raise TypeError("Data must be a NumPy ndarray.")
 
         if data.ndim != 3:
-            raise ValueError(
-                "Hyperspectral data must have shape "
-                "(lines, samples, bands)."
-            )
+            raise ValueError("Hyperspectral data must have shape " "(lines, samples, bands).")
 
     @staticmethod
     def _validate_wavelengths(
@@ -101,15 +93,10 @@ class HyperspectralCube:
         wavelengths = np.asarray(wavelengths)
 
         if wavelengths.ndim != 1:
-            raise ValueError(
-                "Wavelengths must be a one-dimensional array."
-            )
+            raise ValueError("Wavelengths must be a one-dimensional array.")
 
         if len(wavelengths) != data.shape[2]:
-            raise ValueError(
-                "Number of wavelengths must equal "
-                "the number of spectral bands."
-            )
+            raise ValueError("Number of wavelengths must equal " "the number of spectral bands.")
 
     @staticmethod
     def _validate_metadata(
@@ -122,9 +109,7 @@ class HyperspectralCube:
             return
 
         if not isinstance(metadata, dict):
-            raise TypeError(
-                "Metadata must be a dictionary."
-            )
+            raise TypeError("Metadata must be a dictionary.")
 
     # ------------------------------------------------------------------
     # Core Data
@@ -277,7 +262,7 @@ class HyperspectralCube:
             self._data.dtype,
             np.integer,
         )
-    
+
     @property
     def plot(self) -> CubePlotter:
         """
@@ -291,8 +276,8 @@ class HyperspectralCube:
 
         >>> cube.plot.spectrum(100, 200)
         """
-        return CubePlotter(self)
-    
+        return self._plot
+
     # ------------------------------------------------------------------
     # Helper Methods
     # ------------------------------------------------------------------
@@ -356,7 +341,7 @@ class HyperspectralCube:
             "HyperspectralCube",
             "=" * 50,
             "",
-            f"Name",
+            "Name",
             f"  {self.name}",
             "",
             "Dimensions",
@@ -393,7 +378,7 @@ class HyperspectralCube:
         )
 
         return "\n".join(lines)
-    
+
     # ------------------------------------------------------------------
     # NumPy Compatibility
     # ------------------------------------------------------------------
@@ -462,15 +447,13 @@ class HyperspectralCube:
     # Copy & Conversion
     # ------------------------------------------------------------------
 
-    def copy(self) -> "HyperspectralCube":
+    def copy(self) -> HyperspectralCube:
         """
         Return a deep copy of the cube.
         """
         return HyperspectralCube(
             data=self._data.copy(),
-            wavelengths=None
-            if self._wavelengths is None
-            else self._wavelengths.copy(),
+            wavelengths=None if self._wavelengths is None else self._wavelengths.copy(),
             metadata=self._metadata.copy(),
             name=self._name,
         )
@@ -481,20 +464,19 @@ class HyperspectralCube:
         """
         return self._data
 
-    def astype(self, dtype) -> "HyperspectralCube":
+    def astype(self, dtype) -> HyperspectralCube:
         """
         Return a cube with converted data type.
         """
         return HyperspectralCube(
             data=self._data.astype(dtype),
-            wavelengths=None
-            if self._wavelengths is None
-            else self._wavelengths.copy(),
+            wavelengths=None if self._wavelengths is None else self._wavelengths.copy(),
             metadata=self._metadata.copy(),
             name=self._name,
         )
-    
+
         # ------------------------------------------------------------------
+
     # Scientific Accessors
     # ------------------------------------------------------------------
 
@@ -598,11 +580,8 @@ class HyperspectralCube:
             ):
                 return False
 
-        return (
-            self._metadata == other._metadata
-            and self._name == other._name
-        )
-    
+        return self._metadata == other._metadata and self._name == other._name
+
     @property
     def analysis(self) -> CubeAnalyzer:
         """
@@ -617,38 +596,38 @@ class HyperspectralCube:
         >>> cube.analysis.max()
         """
         return self._analysis
-    
-    def copy(self):
-        """
-        Return a deep copy of the hyperspectral cube.
 
-        Returns
-        -------
-        HyperspectralCube
-            An independent copy of the cube.
-
-        Examples
-        --------
-        >>> cube2 = cube.copy()
-
-        >>> cube2.data[0, 0, 0] = 0
-
-        >>> np.array_equal(cube.data, cube2.data)
-        False
-        """
-        return copy.deepcopy(self)
-    
+    # def copy(self):
+    #    """
+    #    Return a deep copy of the hyperspectral cube.
+    #
+    #    Returns
+    #    -------
+    #    HyperspectralCube
+    #        An independent copy of the cube.
+    #
+    #    Examples
+    #    --------
+    #    >>> cube2 = cube.copy()
+    #
+    #    >>> cube2.data[0, 0, 0] = 0
+    #
+    #    >>> np.array_equal(cube.data, cube2.data)
+    #    False
+    #    """
+    #    return copy.deepcopy(self)
+    #
     @property
     def preprocess(self) -> CubeProcessor:
         """
         Preprocessing interface.
-    
+
         Examples
         --------
         >>> cube.preprocess.normalize()
-    
+
         >>> cube.preprocess.crop()
-    
+
         >>> cube.preprocess.clip()
         """
         return self._preprocess

@@ -7,8 +7,8 @@ from a HyperspectralCube.
 
 from __future__ import annotations
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def _normalize_channel(
@@ -81,11 +81,7 @@ def _find_band_from_wavelength(
         Band index.
     """
 
-    return int(
-        np.argmin(
-            np.abs(cube.wavelengths - wavelength)
-        )
-    )
+    return int(np.argmin(np.abs(cube.wavelengths - wavelength)))
 
 
 def plot_rgb(
@@ -168,10 +164,7 @@ def plot_rgb(
 
         if band < 0 or band >= cube.bands:
 
-            raise IndexError(
-                f"Band index {band} is out of range "
-                f"(0-{cube.bands-1})."
-            )
+            raise IndexError(f"Band index {band} is out of range " f"(0-{cube.bands-1}).")
 
     # ----------------------------------------------------------
     # Extract channels
@@ -205,7 +198,7 @@ def plot_rgb(
 
     if ax is None:
 
-        _, ax = plt.subplots(figsize=figsize)
+        fig, ax = plt.subplots(figsize=figsize)
 
         created_axes = True
 
@@ -227,10 +220,7 @@ def plot_rgb(
 
         else:
 
-            title = (
-                "RGB Composite\n"
-                f"R:{red}  G:{green}  B:{blue}"
-            )
+            title = "RGB Composite\n" f"R:{red}  G:{green}  B:{blue}"
 
     ax.set_title(title)
 
@@ -238,6 +228,6 @@ def plot_rgb(
 
         plt.tight_layout()
 
-        plt.show()
+        # plt.show()
 
-    return ax
+    return fig, ax

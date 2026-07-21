@@ -7,10 +7,11 @@ preprocessing interface for a HyperspectralCube.
 
 from __future__ import annotations
 
-from .normalize import normalize
 from .crop import crop
-#from .clip import clip
-#from .smooth import smooth
+from .normalize import normalize
+
+# from .clip import clip
+# from .smooth import smooth
 
 
 class CubeProcessor:
@@ -40,16 +41,16 @@ class CubeProcessor:
         """
         return normalize(self._cube, *args, **kwargs)
 
-    def clip(self, *args, **kwargs):
-        """
-        Clip intensity values.
-
-        Returns
-        -------
-        HyperspectralCube
-            Clipped copy of the cube.
-        """
-        return clip(self._cube, *args, **kwargs)
+    # def clip(self, *args, **kwargs):
+    #    """
+    #    Clip intensity values.
+    #
+    #    Returns
+    #    -------
+    #    HyperspectralCube
+    #        Clipped copy of the cube.
+    #    """
+    #    return clip(self._cube, *args, **kwargs)
 
     # ------------------------------------------------------------------
     # Spatial operations
@@ -70,24 +71,21 @@ class CubeProcessor:
     # Filtering
     # ------------------------------------------------------------------
 
-    def smooth(self, *args, **kwargs):
-        """
-        Smooth the hyperspectral cube.
-
-        Returns
-        -------
-        HyperspectralCube
-            Smoothed copy of the cube.
-        """
-        return smooth(self._cube, *args, **kwargs)
-
+    # def smooth(self, *args, **kwargs):
+    #    """
+    #    Smooth the hyperspectral cube.
+    #
+    #    Returns
+    #    -------
+    #    HyperspectralCube
+    #        Smoothed copy of the cube.
+    #    """
+    #    return smooth(self._cube, *args, **kwargs)
+    #
     # ------------------------------------------------------------------
     # Representation
     # ------------------------------------------------------------------
 
     def __repr__(self):
 
-        return (
-            f"{self.__class__.__name__}"
-            f"(cube='{self._cube.name}')"
-        )
+        return f"{self.__class__.__name__}" f"(cube='{self._cube.name}')"

@@ -76,7 +76,4 @@ class CubePlotter:
 
     def __repr__(self):
 
-        return (
-            f"{self.__class__.__name__}"
-            f"(cube='{self._cube.name}')"
-        )
+        return f"{self.__class__.__name__}" f"(cube='{self._cube.name}')"

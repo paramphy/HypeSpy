@@ -8,12 +8,12 @@ analysis interface for a HyperspectralCube.
 from __future__ import annotations
 
 from .statistics import (
-    cube_mean,
-    cube_std,
-    cube_min,
     cube_max,
+    cube_mean,
     cube_median,
+    cube_min,
     cube_percentile,
+    cube_std,
 )
 
 
@@ -70,7 +70,4 @@ class CubeAnalyzer:
 
     def __repr__(self):
 
-        return (
-            f"{self.__class__.__name__}"
-            f"(cube='{self._cube.name}')"
-        )
+        return f"{self.__class__.__name__}" f"(cube='{self._cube.name}')"

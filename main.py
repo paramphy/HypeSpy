@@ -1,4 +1,6 @@
+import matplotlib.pyplot as plt
 import numpy as np
+
 import hyperspectralspy as hs
 
 cube = hs.load(r"tests\cube1.bil")
@@ -32,8 +34,7 @@ print("Spectrum shape:", spec.shape)
 print("\nPixel")
 print("-----")
 pixel = cube.pixel(100, 100)
-print("Pixel equals spectrum:",
-      np.array_equal(spec, pixel))
+print("Pixel equals spectrum:", np.array_equal(spec, pixel))
 
 print("\nStatistics")
 print("----------")
@@ -53,7 +54,7 @@ cube_float = cube.astype(np.float32)
 print("Original:", cube.dtype)
 print("Converted:", cube_float.dtype)
 
-#cube = cube.numpy()
+# cube = cube.numpy()
 print("\nNumPy Compatibility")
 print("-------------------")
 print("np.mean(cube):", np.mean(cube))
@@ -86,9 +87,8 @@ cube.plot.band(
     colorbar=False,
 )
 
-import matplotlib.pyplot as plt
 
-fig, ax = plt.subplots(figsize=(8,5))
+fig, ax = plt.subplots(figsize=(8, 5))
 
 cube.plot.spectrum(200, 300, ax=ax, label="Point A")
 cube.plot.spectrum(350, 600, ax=ax, label="Point B")

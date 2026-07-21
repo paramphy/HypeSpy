@@ -6,15 +6,13 @@ This module provides cropping operations for HyperspectralCube objects.
 
 from __future__ import annotations
 
-from typing import Optional, Tuple
-
 
 def crop(
     cube,
     *,
-    lines: Optional[Tuple[int, int]] = None,
-    samples: Optional[Tuple[int, int]] = None,
-    bands: Optional[Tuple[int, int]] = None,
+    lines: tuple[int, int] | None = None,
+    samples: tuple[int, int] | None = None,
+    bands: tuple[int, int] | None = None,
 ):
     """
     Crop a hyperspectral cube.
@@ -92,9 +90,7 @@ def _validate_range(rng, size, name):
         return slice(None)
 
     if len(rng) != 2:
-        raise ValueError(
-            f"{name} must be a tuple of (start, stop)."
-        )
+        raise ValueError(f"{name} must be a tuple of (start, stop).")
 
     start, stop = rng
 
@@ -105,18 +101,12 @@ def _validate_range(rng, size, name):
         stop = size
 
     if start < 0:
-        raise ValueError(
-            f"{name}: start must be >= 0."
-        )
+        raise ValueError(f"{name}: start must be >= 0.")
 
     if stop > size:
-        raise ValueError(
-            f"{name}: stop exceeds dimension size ({size})."
-        )
+        raise ValueError(f"{name}: stop exceeds dimension size ({size}).")
 
     if start >= stop:
-        raise ValueError(
-            f"{name}: start must be smaller than stop."
-        )
+        raise ValueError(f"{name}: start must be smaller than stop.")
 
     return slice(start, stop)
