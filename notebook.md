@@ -840,3 +840,777 @@ The library now includes:
 - Initial automated testing
 
 The next phase will focus on software quality, reproducibility, and continuous integration before expanding the analytical capabilities of the library.
+
+# HyperspectralSpy Development Log
+
+## Date
+2026-07-22
+
+---
+
+# Spectral Preprocessing Module
+
+## Overview
+
+Implemented the initial **Spectral Preprocessing** framework for HyperspectralSpy. Unlike geometric preprocessing, spectral preprocessing operates **only along the spectral (wavelength) dimension** of the hyperspectral cube. Spatial information is intentionally preserved.
+
+The preprocessing architecture is now divided into three categories:
+
+```
+Preprocessing
+│
+├── Geometric
+│
+├── Spectral
+│
+└── Spatial (planned)
+```
+
+Current development focuses on the **Spectral** module.
+
+---
+
+# New Package Structure
+
+Created a dedicated spectral preprocessing package.
+
+```
+preprocessing/
+│
+├── geometric/
+│
+├── spectral/
+│   ├── __init__.py
+│   ├── smooth.py
+│   ├── savitzky_golay.py
+│   ├── gaussian.py
+│   ├── median.py
+│   └── moving_average.py
+│
+└── spatial/
+```
+
+---
+
+# Spectral Smoothing Dispatcher
+
+Implemented `smooth.py` as the public API for spectral smoothing.
+
+Supported methods:
+
+- Savitzky-Golay
+- Gaussian
+- Median
+- Moving Average
+
+Example:
+
+```python
+cube2 = cube.preprocess.smooth(
+    method="savitzky_golay",
+    window_length=11,
+    polyorder=2,
+)
+```
+
+The dispatcher validates the selected method and forwards all keyword arguments to the corresponding smoothing algorithm.
+
+---
+
+# Implemented Algorithms
+
+## Savitzky-Golay
+
+Implemented using
+
+```python
+scipy.signal.savgol_filter
+```
+
+Validation:
+
+- positive window length
+- odd window length
+- polynomial order less than window length
+- window length not exceeding number of spectral bands
+
+---
+
+## Gaussian Smoothing
+
+Implemented using
+
+```python
+scipy.ndimage.gaussian_filter1d
+```
+
+Validation:
+
+- sigma > 0
+
+---
+
+## Median Smoothing
+
+Implemented using
+
+```python
+scipy.ndimage.median_filter
+```
+
+Configured to filter only the spectral axis.
+
+Validation:
+
+- positive size
+- odd size
+- size ≤ number of spectral bands
+
+---
+
+## Moving Average
+
+Implemented using
+
+```python
+scipy.ndimage.uniform_filter1d
+```
+
+Configured to smooth only the spectral axis.
+
+Validation:
+
+- positive size
+- odd size
+- size ≤ number of spectral bands
+
+---
+
+# Design Decisions
+
+Established several important design principles for spectral preprocessing.
+
+### Spectral axis only
+
+All smoothing algorithms operate exclusively along
+
+```
+axis = 2
+```
+
+representing the wavelength dimension.
+
+Spatial information is preserved.
+
+---
+
+### Public API
+
+Users interact only through
+
+```python
+cube.preprocess.smooth(...)
+```
+
+rather than calling individual algorithm implementations directly.
+
+---
+
+### Scientific Data Handling
+
+Spectral preprocessing is expected to produce floating-point output.
+
+This is intentional because spectral operations (e.g., smoothing, derivatives, SNV, MSC) naturally generate non-integer values.
+
+Geometric preprocessing continues to preserve the original data type.
+
+---
+
+# Cube Construction Refactoring
+
+Resolved circular import issues by refactoring preprocessing modules.
+
+Added an internal helper to `HyperspectralCube`:
+
+```python
+_new_from_data()
+```
+
+All preprocessing algorithms now construct new cubes through this helper instead of directly instantiating `HyperspectralCube`.
+
+Benefits:
+
+- Eliminates circular imports
+- Removes duplicated construction code
+- Centralizes cube creation logic
+- Simplifies future preprocessing implementations
+
+---
+
+# Testing Framework
+
+Reorganized preprocessing tests into functional modules.
+
+```
+tests/
+│
+├── preprocessing/
+│   ├── test_geometric.py
+│   ├── test_spectral.py
+│   └── test_spatial.py
+```
+
+Implemented reusable testing utilities.
+
+### conftest.py
+
+Provides shared fixtures for the synthetic hyperspectral cube.
+
+### helpers.py
+
+Implemented reusable assertions including:
+
+- assert_new_cube()
+- assert_shape_preserved()
+- assert_wavelengths_preserved()
+- assert_metadata_preserved()
+- assert_name_preserved()
+- assert_original_data_unchanged()
+- assert_data_changed()
+- assert_band_count_preserved()
+- assert_spatial_shape_preserved()
+
+This significantly reduces duplicated test code and standardizes preprocessing validation.
+
+---
+
+# Spectral Test Coverage
+
+Implemented tests for
+
+- Savitzky-Golay
+- Gaussian
+- Median
+- Moving Average
+- Dispatcher
+
+Validation includes:
+
+- new cube returned
+- original cube unchanged
+- metadata preserved
+- wavelengths preserved
+- spatial dimensions preserved
+- band count preserved
+- invalid parameter handling
+- unknown smoothing methods
+- case-insensitive dispatcher
+
+---
+
+# Bug Fixes
+
+Resolved several architectural issues during implementation.
+
+### Circular imports
+
+Refactored preprocessing modules to avoid importing `HyperspectralCube` during module initialization.
+
+---
+
+### Module/function imports
+
+Updated preprocessing package imports to expose functions rather than modules.
+
+---
+
+### Cube creation
+
+Centralized cube creation through `_new_from_data()`.
+
+---
+
+### Data type expectations
+
+Updated testing strategy to reflect that spectral preprocessing produces floating-point output, which is scientifically correct for spectroscopy workflows.
+
+---
+
+# Current Project Status
+
+## Completed
+
+- ENVI reader
+- HyperspectralCube
+- Visualization
+- Statistics
+- Geometric preprocessing
+- Spectral smoothing framework
+- Spectral preprocessing test suite
+- Shared testing utilities
+- GitHub Actions passing
+
+---
+
+# Next Development Steps
+
+1. Spectral derivatives
+2. Spectral normalization methods
+3. Baseline correction
+4. SNV
+5. MSC
+6. Spatial preprocessing module
+7. Documentation and examples
+8. Preparation for first PyPI release
+
+
+# Development Notebook
+## Date: 22 July 2026
+
+---
+
+# Objective
+
+Today's objective was to complete the remaining preprocessing work, redesign the analysis architecture, implement the first analysis algorithms, and establish a comprehensive testing framework.
+
+---
+
+# 1. Preprocessing Module Completed
+
+The preprocessing package has now reached a stable state suitable for the first public release.
+
+## Spectral preprocessing completed
+
+### Smoothing
+- Savitzky-Golay
+- Gaussian
+- Median
+- Moving Average
+
+### Spectral Derivatives
+- Savitzky-Golay derivative
+- First derivative
+- Second derivative
+- Parameter validation
+
+### Spectral Normalization
+- Min-Max normalization
+- Maximum normalization
+- Vector normalization
+- Area normalization
+
+### Scatter Correction
+- Standard Normal Variate (SNV)
+- Multiplicative Scatter Correction (MSC)
+
+### Spectral Manipulation
+- Spectral resampling
+- Band cropping
+
+---
+
+# 2. Analysis Module Architecture Redesign
+
+During implementation it became apparent that the preprocessing hierarchy had become unnecessarily deep.
+
+Instead of creating many small files, the analysis package has been redesigned into a much flatter architecture.
+
+New structure:
+
+```text
+analysis/
+
+__init__.py
+analyzer.py
+statistics.py
+
+decomposition.py
+clustering.py
+similarity.py
+feature_extraction.py
+segmentation.py
+unmixing.py
+```
+
+Advantages:
+
+- easier navigation
+- fewer tiny files
+- easier maintenance
+- better scalability
+- cleaner public API
+
+---
+
+# 3. Decomposition Module Implemented
+
+A new file
+
+```text
+analysis/decomposition.py
+```
+
+was created.
+
+Implemented algorithms:
+
+## Principal Component Analysis (PCA)
+
+Implemented using
+
+```python
+sklearn.decomposition.PCA
+```
+
+Features:
+
+- configurable number of components
+- whitening support
+- returns fitted sklearn model
+- converts scores back into a HyperspectralCube
+
+Returns
+
+```python
+scores_cube, model
+```
+
+---
+
+## Non-negative Matrix Factorization (NMF)
+
+Implemented using
+
+```python
+sklearn.decomposition.NMF
+```
+
+Features:
+
+- NNDSVDA initialization
+- configurable solver
+- configurable beta divergence
+- configurable iterations
+- validation of non-negative input
+
+Returns
+
+```python
+scores_cube, model
+```
+
+---
+
+## Independent Component Analysis (ICA)
+
+Implemented using
+
+```python
+sklearn.decomposition.FastICA
+```
+
+Features:
+
+- configurable whitening
+- configurable algorithm
+- configurable tolerance
+- configurable iterations
+
+Returns
+
+```python
+scores_cube, model
+```
+
+---
+
+## Truncated Singular Value Decomposition
+
+Implemented using
+
+```python
+sklearn.decomposition.TruncatedSVD
+```
+
+Features:
+
+- randomized/arpack solvers
+- configurable iterations
+- configurable components
+
+Returns
+
+```python
+scores_cube, model
+```
+
+---
+
+# 4. Internal Helper Functions
+
+Created reusable helper functions for decomposition.
+
+## Cube flattening
+
+```python
+_flatten_cube()
+```
+
+Converts
+
+```text
+(lines, samples, bands)
+```
+
+into
+
+```text
+(pixels, bands)
+```
+
+This helper will later be reused by
+
+- clustering
+- machine learning
+- similarity calculations
+- unmixing
+
+---
+
+# 5. HyperspectralCube Improvements
+
+The cube object was generalized to support arbitrary spectral axes.
+
+Previously every cube assumed
+
+```text
+Axis 2 = Wavelength
+```
+
+This is no longer true after decomposition.
+
+The cube now supports
+
+```python
+spectral_axis_name
+```
+
+Examples
+
+```text
+Wavelength
+
+Principal Component
+
+NMF Component
+
+Independent Component
+
+SVD Component
+```
+
+The helper
+
+```python
+_new_from_data()
+```
+
+was redesigned to preserve metadata while allowing a new spectral axis to be specified.
+
+This significantly improves the flexibility of the HyperspectralCube class.
+
+---
+
+# 6. API Design Decisions
+
+Several important architectural decisions were finalized.
+
+## Analysis returns cubes whenever possible
+
+Instead of returning only NumPy arrays,
+
+```python
+scores_cube, model
+```
+
+is now the standard return type.
+
+Advantages:
+
+- output remains compatible with plotting
+- preprocessing can be chained
+- statistics remain available
+- metadata remains attached
+- object-oriented workflow
+
+Example
+
+```python
+scores_cube, model = cube.analysis.pca()
+
+scores_cube.plot.rgb()
+scores_cube.statistics.mean()
+```
+
+---
+
+## Consistent decomposition API
+
+All decomposition methods now follow the same interface.
+
+```python
+cube.analysis.pca()
+
+cube.analysis.nmf()
+
+cube.analysis.ica()
+
+cube.analysis.truncated_svd()
+```
+
+Each returns
+
+```python
+scores_cube, fitted_model
+```
+
+---
+
+# 7. Testing
+
+Testing became the primary focus after implementation.
+
+## Expanded preprocessing testing
+
+Designed additional tests for
+
+- derivatives
+- normalization
+- SNV
+- MSC
+- resampling
+- band cropping
+
+The tests verify
+
+- cube immutability
+- metadata preservation
+- wavelength preservation
+- correct shapes
+- validation behaviour
+
+---
+
+## Analysis testing
+
+Created
+
+```text
+test_analysis.py
+```
+
+Initial tests implemented for
+
+- PCA
+- NMF
+- ICA
+- Truncated SVD
+
+Each algorithm is tested for
+
+- returned object types
+- spatial shape preservation
+- component count
+- metadata preservation
+- spectral axis name
+- original cube unchanged
+- invalid parameter handling
+
+---
+
+# 8. Debugging
+
+Several implementation issues were resolved.
+
+### Fixed
+
+- derivative vs derivate naming inconsistency
+- missing analyzer methods
+- missing imports
+- dtype expectations for decomposition results
+- immutable cube testing strategy
+- NMF negative data validation
+- spectral axis handling
+- CubeAnalyzer integration
+
+---
+
+# Current Project Status
+
+```text
+HyperspectralSpy
+
+IO
+✔ Complete
+
+Core
+✔ Complete
+
+Visualization
+✔ Complete
+
+Statistics
+✔ Complete
+
+Preprocessing
+✔ Complete (v0.1)
+
+Analysis
+├── Statistics ✔
+├── Decomposition ✔
+├── Clustering
+├── Similarity
+├── Feature Extraction
+├── Segmentation
+└── Unmixing
+```
+
+---
+
+# Next Session Goals
+
+Priority 1
+
+- Finish all preprocessing tests
+- Finish decomposition tests
+- Achieve full passing test suite
+
+Priority 2
+
+Begin the next analysis module:
+
+- Similarity metrics
+
+Planned algorithms
+
+- Spectral Angle Mapper (SAM)
+- Spectral Information Divergence (SID)
+- Euclidean Distance
+- Correlation Similarity
+- Cosine Similarity
+
+---
+
+# Overall Progress
+
+Today's work represents one of the largest architectural milestones of the project.
+
+Highlights include:
+
+- Completion of the preprocessing module.
+- Major redesign of the analysis architecture into a flatter and more maintainable structure.
+- Implementation of four classical linear decomposition algorithms.
+- Generalization of the HyperspectralCube to support arbitrary spectral axes.
+- Establishment of the analysis testing framework.
+
+The project has now transitioned from primarily handling hyperspectral data to performing advanced hyperspectral analysis, marking the beginning of the analytical capabilities of HyperspectralSpy.

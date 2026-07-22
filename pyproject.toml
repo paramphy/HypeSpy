@@ -83,9 +83,9 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/<YOUR_USERNAME>/HyperspectralSpy"
-Repository = "https://github.com/<YOUR_USERNAME>/HyperspectralSpy"
-Issues = "https://github.com/<YOUR_USERNAME>/HyperspectralSpy/issues"
+Homepage = "https://github.com/paramphy/HyperspectralSpy"
+Repository = "https://github.com/paramphy/HyperspectralSpy"
+Issues = "https://github.com/paramphy/HyperspectralSpy/issues"
 Documentation = "https://hyperspectralspy.readthedocs.io"
 
 [tool.setuptools]

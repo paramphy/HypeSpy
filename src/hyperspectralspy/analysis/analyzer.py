@@ -7,6 +7,7 @@ analysis interface for a HyperspectralCube.
 
 from __future__ import annotations
 
+from .decomposition import ica, nmf, pca, truncated_svd
 from .statistics import (
     cube_max,
     cube_mean,
@@ -63,6 +64,30 @@ class CubeAnalyzer:
             Percentile between 0 and 100.
         """
         return cube_percentile(self._cube, q)
+
+    def pca(self, *args, **kwargs):
+        """
+        Perform Principal Component Analysis (PCA).
+        """
+        return pca(self._cube, *args, **kwargs)
+
+    def nmf(self, *args, **kwargs):
+        """
+        Perform Non-negative Matrix Factorization (NMF).
+        """
+        return nmf(self._cube, *args, **kwargs)
+
+    def ica(self, *args, **kwargs):
+        """
+        Perform Independent Component Analysis (ICA).
+        """
+        return ica(self._cube, *args, **kwargs)
+
+    def truncated_svd(self, *args, **kwargs):
+        """
+        Perform Truncated Singular Value Decomposition (SVD).
+        """
+        return truncated_svd(self._cube, *args, **kwargs)
 
     # ---------------------------------------------------------
     # Representation

@@ -8,10 +8,12 @@ preprocessing interface for a HyperspectralCube.
 from __future__ import annotations
 
 from .geometric import clip, crop, flip, resize, rotate
-from .normalize import normalize
-from .spectral import gaussian, median, moving_average, savitzky_golay, smooth
-
-# from .smooth import smooth
+from .spectral import derivate, gaussian, median, moving_average, savitzky_golay, smooth
+from .spectral.crop_bands import crop_bands
+from .spectral.msc import msc
+from .spectral.normalize import normalize
+from .spectral.resample import resample
+from .spectral.snv import snv
 
 
 class CubeProcessor:
@@ -32,12 +34,7 @@ class CubeProcessor:
 
     def normalize(self, *args, **kwargs):
         """
-        Normalize the hyperspectral cube.
-
-        Returns
-        -------
-        HyperspectralCube
-            Normalized copy of the cube.
+        Normalize the spectra of the hyperspectral cube.
         """
         return normalize(self._cube, *args, **kwargs)
 
@@ -136,6 +133,36 @@ class CubeProcessor:
         Apply Savitzky-Golay smoothing to the hyperspectral cube.
         """
         return savitzky_golay(self._cube, *args, **kwargs)
+
+    def derivate(self, *args, **kwargs):
+        """
+        Compute spectral derivatives.
+        """
+        return derivate(self._cube, *args, **kwargs)
+
+    def snv(self):
+        """
+        Apply Standard Normal Variate (SNV) preprocessing.
+        """
+        return snv(self._cube)
+
+    def msc(self):
+        """
+        Apply Multiplicative Scatter Correction (MSC) preprocessing.
+        """
+        return msc(self._cube)
+
+    def resample(self, *args, **kwargs):
+        """
+        Resample spectra to a new wavelength grid.
+        """
+        return resample(self._cube, *args, **kwargs)
+
+    def crop_bands(self, *args, **kwargs):
+        """
+        Crop the spectral dimension using a wavelength range.
+        """
+        return crop_bands(self._cube, *args, **kwargs)
 
     def __repr__(self):
 

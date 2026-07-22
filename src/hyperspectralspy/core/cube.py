@@ -49,6 +49,7 @@ class HyperspectralCube:
         wavelengths: np.ndarray | None = None,
         metadata: dict[str, Any] | None = None,
         name: str | None = None,
+        spectral_axis_name="Wavelength",
     ) -> None:
 
         self._validate_data(data)
@@ -63,6 +64,7 @@ class HyperspectralCube:
         self._analysis = CubeAnalyzer(self)
         self._preprocess = CubeProcessor(self)
         self._plot = CubePlotter(self)
+        self.spectral_axis_name = spectral_axis_name
 
     # ------------------------------------------------------------------
     # Validation
@@ -632,13 +634,58 @@ class HyperspectralCube:
         """
         return self._preprocess
 
-    def _new_from_data(self, data):
+    def _new_from_data(
+        self,
+        data,
+        *,
+        wavelengths=None,
+        spectral_axis_name=None,
+        metadata=None,
+    ):
         """
-        Create a new HyperspectralCube preserving metadata.
+        Create a new HyperspectralCube from processed data while preserving
+        metadata from the current cube.
+
+        Parameters
+        ----------
+        data : ndarray
+            New hyperspectral data.
+
+        wavelengths : ndarray, optional
+            Spectral axis values. If None, the current wavelengths are copied.
+
+        spectral_axis_name : str, optional
+            Name of the spectral axis (e.g. "Wavelength",
+            "Principal Component", "NMF Component").
+            If None, the current spectral axis name is preserved.
+
+        metadata : dict, optional
+            Metadata for the new cube. If None, a copy of the current
+            metadata is used.
+
+        Returns
+        -------
+        HyperspectralCube
+            New cube containing the processed data.
         """
-        return HyperspectralCube(
+
+        if wavelengths is None:
+            wavelengths = self.wavelengths.copy() if self.wavelengths is not None else None
+
+        if spectral_axis_name is None:
+            spectral_axis_name = getattr(
+                self,
+                "spectral_axis_name",
+                "Wavelength",
+            )
+
+        if metadata is None:
+            metadata = self.metadata.copy() if self.metadata is not None else {}
+
+        return self.__class__(
             data=data,
-            wavelengths=self.wavelengths.copy(),
-            metadata=self.metadata.copy(),
+            wavelengths=wavelengths,
+            spectral_axis_name=spectral_axis_name,
+            metadata=metadata,
             name=self.name,
         )
