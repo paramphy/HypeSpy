@@ -1,0 +1,77 @@
+site_name: HyperspectralSpy
+site_description: Modern Python library for hyperspectral image analysis
+site_author: Paramesh Chandra
+
+repo_url: https://github.com/<your_username>/HyperspectralSpy
+repo_name: HyperspectralSpy
+
+theme:
+  name: material
+
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.instant
+    - navigation.indexes
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - src
+          options:
+            show_root_heading: true
+            show_signature_annotations: true
+            show_source: false
+            members_order: source
+
+nav:
+  - Home: index.md
+
+  - Getting Started:
+      - Installation: installation.md
+      - Quick Start: quickstart.md
+
+  - User Guide:
+      - Introduction: user-guide/introduction.md
+      - The HyperspectralCube: user-guide/hyperspectralcube.md
+      - Loading Data: user-guide/loading.md
+      - Working with Metadata: user-guide/metadata.md
+      - Visualization: user-guide/visualization.md
+      - Preprocessing: user-guide/preprocessing.md
+      - Analysis: user-guide/analysis.md
+      - Statistics: user-guide/statistics.md
+      - Saving Data: user-guide/saving.md
+      - Best Practices: user-guide/best-practices.md
+
+  - API Reference:
+      - Core: api/core.md
+      - IO: api/io.md
+      - Analysis: api/analysis.md
+      - Preprocessing: api/preprocessing.md
+      - Statistics: api/statistics.md
+      - Visualization: api/visualization.md
+
+  - Community:
+      - Contributing: contributing.md
+      - FAQ: faq.md

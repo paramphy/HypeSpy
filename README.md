@@ -1,27 +1,85 @@
 # HyperspectralSpy
 
-HyperspectralSpy is an open-source Python framework for reproducible hyperspectral image analysis.
+*A modern Python library for hyperspectral image analysis, preprocessing, visualization, and machine learning.*
 
-The project is inspired by RamanSPy but focuses on hyperspectral imaging for scientific research.
+HyperspectralSpy is an open-source Python package designed to simplify the analysis of hyperspectral imaging data through an intuitive, object-oriented interface. It provides a consistent workflow for loading, visualizing, preprocessing, analyzing, and interpreting hyperspectral datasets while promoting reproducible scientific research.
 
-## Vision
+The project is developed with a strong emphasis on readability, modularity, and extensibility, making it suitable for both exploratory data analysis and automated scientific workflows.
 
-The library aims to provide:
+---
 
-- Object-oriented API
-- Reproducible workflows
+## Why HyperspectralSpy?
+
+Hyperspectral imaging is used across many research fields including materials science, remote sensing, biomedical imaging, agriculture, food science, and environmental monitoring. Despite the growing availability of hyperspectral instruments, there is still a lack of lightweight, user-friendly Python libraries that provide a unified workflow from data loading to advanced analysis.
+
+HyperspectralSpy aims to bridge that gap by providing a modern Python API built specifically for hyperspectral data analysis.
+
+---
+
+## Features
+
+Current features include:
+
+- ENVI hyperspectral data support
+- Object-oriented data model
 - Spectral preprocessing
-- Image analysis
-- Machine learning integration
-- Interactive visualization
+- Statistical analysis
+- Principal Component Analysis (PCA)
+- Independent Component Analysis (ICA)
+- Non-negative Matrix Factorization (NMF)
+- Clustering algorithms
+- Interactive visualization tools
+- Publication-ready plotting
+- Extensible architecture for future algorithms
+
+---
 
 ## Current Status
 
-Pre-Alpha (v0.0.1)
+**Development Status:** Pre-Alpha (v0.0.1)
 
-Development has just started.
+The project is under active development. Core functionality is available, but the API may change before the first stable release.
+
+---
 
 ## Installation
 
 ```bash
 pip install hyperspectralspy
+```
+
+---
+
+## Quick Example
+
+```python
+import hyperspectralspy as hs
+
+cube = hs.load("example.hdr")
+
+cube.plot.rgb()
+
+cube.statistics.mean()
+
+scores, model = cube.analysis.pca()
+
+scores.plot.rgb()
+```
+
+---
+
+## Documentation
+
+Full documentation and tutorials are currently under development.
+
+---
+
+## Contributing
+
+Contributions, bug reports, feature requests, and feedback are welcome. If you're interested in improving HyperspectralSpy, please open an issue or submit a pull request.
+
+---
+
+## License
+
+This project is licensed under the MIT License.

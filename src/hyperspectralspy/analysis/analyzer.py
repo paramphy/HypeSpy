@@ -16,6 +16,7 @@ from .statistics import (
     cube_percentile,
     cube_std,
 )
+from .clustering import kmeans, dbscan, agglomerative, spectral, gaussian_mixture
 
 
 class CubeAnalyzer:
@@ -88,6 +89,80 @@ class CubeAnalyzer:
         Perform Truncated Singular Value Decomposition (SVD).
         """
         return truncated_svd(self._cube, *args, **kwargs)
+    
+    #---------------------------------------------------------
+    # Clustering
+    #---------------------------------------------------------
+
+    def kmeans(
+        self,
+        *args,
+        **kwargs,
+    ):
+        """
+        Perform K-Means clustering.
+        """
+        return kmeans(
+            self._cube,
+            *args,
+            **kwargs,
+        )
+    
+    def dbscan(
+        self,
+        *args,
+        **kwargs,
+    ):
+        """
+        Perform DBSCAN clustering.
+        """
+        return dbscan(
+            self._cube,
+            *args,
+            **kwargs,
+        )
+    
+    def agglomerative(
+        self,
+        *args,
+        **kwargs,
+    ):
+        """
+        Perform Agglomerative Clustering.
+        """
+        return agglomerative(
+            self._cube,
+            *args,
+            **kwargs,
+        )
+    
+    def spectral(
+        self,
+        *args,
+        **kwargs,
+    ):
+        """
+        Perform Spectral Clustering.
+        """
+        return spectral(
+            self._cube,
+            *args,
+            **kwargs,
+        )
+    
+    def gaussian_mixture(
+        self,
+        *args,
+        **kwargs,
+    ):
+        """
+        Perform Gaussian Mixture clustering.
+        """
+        return gaussian_mixture(
+            self._cube,
+            *args,
+            **kwargs,
+        )
 
     # ---------------------------------------------------------
     # Representation

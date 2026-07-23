@@ -1614,3 +1614,354 @@ Highlights include:
 - Establishment of the analysis testing framework.
 
 The project has now transitioned from primarily handling hyperspectral data to performing advanced hyperspectral analysis, marking the beginning of the analytical capabilities of HyperspectralSpy.
+
+# HyperspectralSpy Development Notebook
+**Date:** 2026-07-20
+
+---
+
+# Documentation Sprint — Day 1
+
+Today's work focused on establishing the complete documentation infrastructure for HyperspectralSpy. Rather than writing isolated pages, the goal was to design a documentation system that can scale as the project grows while remaining largely synchronized with the source code through automatic API generation.
+
+This marks the transition of HyperspectralSpy from a research codebase toward a polished open-source scientific software project.
+
+---
+
+## Documentation Framework
+
+Selected the documentation stack:
+
+- MkDocs
+- Material for MkDocs
+- mkdocstrings (Python)
+- pymdown-extensions
+
+Reasons:
+
+- Automatic API generation from docstrings
+- Modern responsive documentation
+- Clean navigation
+- Easy maintenance
+- Suitable for scientific Python libraries
+
+Installed documentation dependencies and successfully served the documentation locally using:
+
+```bash
+mkdocs serve
+```
+
+---
+
+## Documentation Philosophy
+
+Established the overall philosophy of the documentation.
+
+The documentation should teach users **how to think in HyperspectralSpy**, rather than simply documenting functions.
+
+Documentation hierarchy:
+
+```
+Home
+
+Getting Started
+
+User Guide
+
+Tutorials
+
+API Reference
+
+Developer Guide
+
+Community
+```
+
+The API Reference will remain automatically generated from source code, while conceptual explanations live inside the User Guide.
+
+---
+
+## Documentation Structure
+
+Created the overall documentation roadmap.
+
+```
+docs/
+
+index.md
+
+installation.md
+
+quickstart.md
+
+user-guide/
+
+api/
+
+tutorials/
+
+images/
+
+faq.md
+
+contributing.md
+```
+
+---
+
+## Homepage (`index.md`)
+
+Completed the documentation landing page.
+
+Major sections include:
+
+- Introduction
+- Why HyperspectralSpy?
+- Design Philosophy
+- Typical Workflow
+- Features
+- Documentation Overview
+- Intended Applications
+- Project Status
+- Citation
+- License
+
+A conceptual architecture diagram was planned but intentionally postponed for manual design.
+
+---
+
+## Installation Guide (`installation.md`)
+
+Completed installation instructions covering:
+
+- Python requirements
+- Virtual environments
+- Installation from PyPI
+- Installation from source
+- Editable installs
+- Development dependencies
+- Installation verification
+- Troubleshooting
+- Next steps
+
+---
+
+## Quick Start Guide (`quickstart.md`)
+
+Created a complete first-use workflow.
+
+Topics include:
+
+- Importing HyperspectralSpy
+- Loading data
+- Inspecting a cube
+- Viewing metadata
+- RGB visualization
+- Band visualization
+- Spectrum plotting
+- Basic statistics
+- PCA example
+- Saving processed data
+
+The Quick Start intentionally introduces the workflow without overwhelming new users with implementation details.
+
+---
+
+## User Guide Design
+
+Designed the conceptual structure of the User Guide.
+
+```
+Introduction
+
+The HyperspectralCube
+
+Loading Data
+
+Working with Metadata
+
+Visualization
+
+Preprocessing
+
+Analysis
+
+Statistics
+
+Saving Data
+
+Best Practices
+```
+
+The User Guide focuses on concepts rather than API details.
+
+---
+
+## User Guide Introduction
+
+Created the introductory chapter explaining:
+
+- Philosophy of HyperspectralSpy
+- Scientific object-oriented workflows
+- Why the library revolves around the HyperspectralCube
+- Typical analysis workflow
+
+This page serves as the conceptual foundation of the documentation.
+
+---
+
+## The HyperspectralCube Guide
+
+Created one of the most important documentation pages.
+
+Topics include:
+
+- What is a hyperspectral cube?
+- Three-dimensional representation
+- Loading a cube
+- Inspecting cube metadata
+- Cube properties
+- Working with cube methods
+- Why object-oriented design
+- Best practices
+- Typical workflow
+- Summary
+
+This chapter establishes the mental model for the remainder of the documentation.
+
+---
+
+## API Documentation
+
+Successfully enabled automatic API generation using mkdocstrings.
+
+Configured:
+
+- mkdocstrings
+- Material theme
+- source path
+- automatic module documentation
+
+Created API documentation pages for:
+
+- Core
+- IO
+- Analysis
+- Preprocessing
+- Statistics
+- Visualization
+
+The API now updates automatically whenever docstrings change.
+
+---
+
+## Community Documentation
+
+Created two additional documentation pages.
+
+### Contributing
+
+Includes:
+
+- Development setup
+- Editable installation
+- Testing
+- Code formatting
+- Documentation workflow
+- Pull request guidelines
+- Bug reporting
+- Feature requests
+- Community guidelines
+
+### FAQ
+
+Covers:
+
+- Supported file formats
+- Purpose of HyperspectralCube
+- Supported application areas
+- Machine learning support
+- NumPy interoperability
+- Bug reporting
+- API documentation
+- Project stability
+- Documentation contributions
+
+---
+
+## mkdocs.yml
+
+Completely reorganized the documentation navigation.
+
+Final structure:
+
+```
+Home
+
+Getting Started
+
+User Guide
+
+API Reference
+
+Community
+```
+
+Added:
+
+- navigation tabs
+- expandable navigation
+- search improvements
+- code copy buttons
+- automatic API generation
+- Markdown extensions
+
+---
+
+## Documentation Strategy Decisions
+
+Several important architectural decisions were finalized.
+
+- API documentation will always be autogenerated.
+- User Guide explains concepts, not individual functions.
+- Tutorials will provide complete scientific workflows.
+- Developer documentation will target contributors.
+- Example notebooks will be added after the first stable release.
+- Documentation should mirror the scientific workflow rather than package structure.
+
+---
+
+# Current Project Status
+
+Current project areas:
+
+- Core package largely complete
+- Test suite largely complete
+- Synthetic benchmark dataset complete
+- Documentation infrastructure complete
+- API generation operational
+
+Remaining work before Version 0.1:
+
+- Complete User Guide
+- Complete Tutorials
+- Developer Guide
+- Example Gallery
+- Improve docstrings where necessary
+- Final documentation polish
+- Package validation
+- PyPI preparation
+
+---
+
+# Reflections
+
+Today's work significantly changed the maturity of the project.
+
+Rather than simply documenting code, the documentation now communicates the philosophy behind HyperspectralSpy and establishes a coherent learning path for new users.
+
+The project is beginning to resemble mature scientific Python libraries such as NumPy, scikit-image, xarray, and RamanSPy in terms of documentation structure.
+
+The decision to combine manually written conceptual guides with automatically generated API documentation should minimize maintenance effort while keeping the documentation synchronized with the evolving codebase.
+
+Overall, this was one of the most productive documentation sessions of the project so far.

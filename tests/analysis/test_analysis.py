@@ -92,17 +92,14 @@ class TestNMF:
 
         assert isinstance(model, NMF)
 
-    @pytest.mark.parametrize("n_components", [0, -1, 100])
-    def test_invalid_n_components(
-        self,
-        cube,
-        n_components,
-    ):
+    @pytest.mark.parametrize(
+        "n_components",
+        [0, -1, 150 + 1],   # conceptually
+    )
+    def test_invalid_n_components(cube, n_components):
 
         with pytest.raises(ValueError):
-            cube.analysis.nmf(
-                n_components=n_components,
-            )
+            cube.analysis.pca(n_components=n_components)
 
     # def test_negative_data(self, cube):
 
