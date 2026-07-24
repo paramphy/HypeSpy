@@ -69,7 +69,6 @@ nav:
       - IO: api/io.md
       - Analysis: api/analysis.md
       - Preprocessing: api/preprocessing.md
-      - Statistics: api/statistics.md
       - Visualization: api/visualization.md
 
   - Community:
