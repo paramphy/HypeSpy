@@ -21,8 +21,9 @@ HyperspectralSpy aims to bridge that gap by providing a modern Python API built 
 ---
 
 ## Features
-
-![diagram](diagram.png)
+<center>
+<img src="diagram.png" alt="drawing" width="400">
+</center>
 
 Current features include:
 
