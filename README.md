@@ -1,5 +1,7 @@
 # HyperspectralSpy
 
+![logo](logo.png)
+
 *A modern Python library for hyperspectral image analysis, preprocessing, visualization, and machine learning.*
 
 HyperspectralSpy is an open-source Python package designed to simplify the analysis of hyperspectral imaging data through an intuitive, object-oriented interface. It provides a consistent workflow for loading, visualizing, preprocessing, analyzing, and interpreting hyperspectral datasets while promoting reproducible scientific research.
@@ -17,6 +19,8 @@ HyperspectralSpy aims to bridge that gap by providing a modern Python API built 
 ---
 
 ## Features
+
+![diagram](diagram.png)
 
 Current features include:
 
