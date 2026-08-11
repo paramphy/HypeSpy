@@ -1,6 +1,8 @@
 # HyperspectralSpy
 
-![logo](logo.png)
+<center>
+<img src="logo.png" alt="drawing" width="200">
+</center>
 
 *A modern Python library for hyperspectral image analysis, preprocessing, visualization, and machine learning.*
 
