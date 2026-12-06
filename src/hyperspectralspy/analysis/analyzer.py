@@ -17,6 +17,8 @@ from .statistics import (
     cube_std,
 )
 from .clustering import kmeans, dbscan, agglomerative, spectral, gaussian_mixture
+from .derivatives import spectral_derivative
+from .similarity import neighbour_spectral_similarity
 
 
 class CubeAnalyzer:
@@ -164,6 +166,62 @@ class CubeAnalyzer:
             **kwargs,
         )
 
+    # ---------------------------------------------------------
+    # Spectral Derivative Analysis
+    # ---------------------------------------------------------
+
+    def derivative(self, order=1, method="gradient"):
+        """
+        Calculate spectral derivatives.
+
+        Parameters
+        ----------
+        order : int
+            1 for first derivative, 2 for second derivative.
+        """
+        return spectral_derivative(
+            self._cube,
+            order=order,
+            method=method,
+        )
+
+    def first_derivative(self, method="gradient"):
+        """Calculate the first spectral derivative."""
+        return spectral_derivative(
+            self._cube,
+            order=1,
+            method=method,
+        )
+
+    def second_derivative(self, method="gradient"):
+        """Calculate the second spectral derivative."""
+        return spectral_derivative(
+            self._cube,
+            order=2,
+            method=method,
+        )
+
+        # ---------------------------------------------------------
+    # Spectral similarity analysis
+    # ---------------------------------------------------------
+
+    def neighbour_similarity(self, *, mask=None, connectivity=8):
+        """Compare every pixel spectrum with its spatial neighbours."""
+
+        return neighbour_spectral_similarity(
+            self._cube.data,
+            mask=mask,
+            connectivity=connectivity,
+        )
+
+    def neighbor_similarity(self, *, mask=None, connectivity=8):
+        """US-English alias for neighbour_similarity()."""
+
+        return self.neighbour_similarity(
+            mask=mask,
+            connectivity=connectivity,
+        )
+        
     # ---------------------------------------------------------
     # Representation
     # ---------------------------------------------------------

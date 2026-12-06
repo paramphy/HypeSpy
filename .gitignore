@@ -42,3 +42,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# local data
+data/*
+
+results/*

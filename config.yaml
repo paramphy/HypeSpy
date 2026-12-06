@@ -1,0 +1,244 @@
+# Hyperspectral line-position analysis with paired original/derived optical data.
+# Select "transmission" or "reflection" for each acquisition.
+# No smoothing, filtering, interpolation, or spatial resampling is performed.
+
+input:
+  hdr_file: "data/Combi-cuzn4-10min-specular_new.hdr"
+
+output:
+  root_folder: "results"
+
+spatial_calibration:
+  # null = read "pixel size" from HDR; unit below describes the HDR value.
+  pixel_size_mm: null
+  pixel_size_unit: "m"
+
+rotation:
+  rotate_cube_180: true
+
+film_mask:
+  # (column, row) in the processed image, after optional 180-degree rotation.
+  center_pixel_xy: [437, 465]
+  radius_pixels: 342
+
+spectral:
+  wavelength_min_nm: 300
+  wavelength_max_nm: 1000
+
+coordinate_mapping:
+  x_direction: 1
+  y_direction: 1
+
+# Optical mode:
+# transmission: calibrated dimensionless transmittance T; A = -log10(T)
+# reflection: scaled reflectance R; pseudo-absorbance = -log10(R)
+optical_analysis:
+  mode: "reflection"
+
+  transmission:
+    # User confirmed the transmission cube is already calibrated.
+    # Use 1.0 unless the calibrated values are stored with an additional
+    # documented numerical multiplier.
+    scale_factor: 10000.0
+
+  reflection:
+    scale_factor:
+      read_from_hdr: true
+      manual_factor: 10000.0
+
+  # Invalid/non-positive input values become NaN for the logarithm.
+  # Values above 1 are intentionally not clipped.
+  derived_map:
+    image_filename: "integrated_pseudo_absorbance.png"
+    array_filename: "integrated_pseudo_absorbance.npy"
+    colorbar_label: "Integrated pseudo-absorbance (nm)"
+    colormap: "viridis"
+    color_min: null
+    color_max: null
+
+  derived_spectra:
+    combined_csv_filename: "all_pseudo_absorbance_spectra.csv"
+    combined_plot_filename: "all_pseudo_absorbance_spectra.png"
+    save_individual_csv: true
+
+# Sample origin (0,0) is the film centre.
+# Positions below are already in the composition-map coordinate frame.
+# Do not apply the earlier 90-degree composition-map transform again.
+# Labels are kept in this YAML order.
+line_positions:
+  - label: "L11"
+    x_mm: 0.0
+    y_mm: -15.0
+    phi_deg: 0.0
+  - label: "L10"
+    x_mm: 0.0
+    y_mm: -12.0
+    phi_deg: 0.0
+
+  - label: "L09"
+    x_mm: 0.0
+    y_mm: -9.0
+    phi_deg: 0.0
+  - label: "L08"
+    x_mm: 0.0
+    y_mm: -6.0
+    phi_deg: 0.0
+  - label: "L07"
+    x_mm: 0.0
+    y_mm: -3.0
+    phi_deg: 0.0
+  - label: "L06"
+    x_mm: 0.0
+    y_mm: 0.0
+    phi_deg: 0.0
+  - label: "L05"
+    x_mm: 0.0
+    y_mm: 3.0
+    phi_deg: 0.0
+  - label: "L04"
+    x_mm: 0.0
+    y_mm: 6.0
+    phi_deg: 0.0
+  - label: "L03"
+    x_mm: 0.0
+    y_mm: 9.0
+    phi_deg: 0.0
+  - label: "L02"
+    x_mm: 0.0
+    y_mm: 12.0
+    phi_deg: 0.0
+  - label: "L01"
+    x_mm: 0.0
+    y_mm: 15.0
+    phi_deg: 0.0
+
+measurement_axis:
+  # Additional anticlockwise rotation of measurement line/ROIs, independent
+  # of the cube's optional 180-degree spatial rotation.
+  rotation_angle_deg: 45.0
+
+roi:
+  size_x_mm: 20.0
+  size_y_mm: 2.0
+  minimum_valid_pixels: 1
+
+intensity_scaling:
+  # Legacy block retained for backwards compatibility only.
+  read_from_hdr: true
+  manual_factor: 10000.0
+
+integrated_map:
+  image_filename: "integrated_reflectance.png"
+  array_filename: "integrated_reflectance.npy"
+  figure_size: [9, 8]
+  dpi: 300
+  colormap: "inferno"
+  color_min: null
+  color_max: null
+  colorbar_label: "Integrated reflectance (nm)"
+  scale_bar:
+    show: true
+    length_mm: 5.0
+    x_start_mm: 3.0
+    bottom_offset_mm: 4.0
+    text_offset_mm: 1.0
+    color: "white"
+    linewidth: 4
+  xy_marker:
+    show: true
+    origin_axes_fraction: [0.12, 0.15]
+    length_axes_fraction: 0.07
+    color: "white"
+    linewidth: 2.5
+    fontsize: 12
+
+composition:
+  enabled: false
+  csv_file: "data/composition_fractions.csv"
+  delimiter: ","
+  label_column: "label"
+  cu_fraction_column: "Cu_fraction"
+  zn_fraction_column: "Zn_fraction"
+  matched_positions_filename: "matched_position_composition.csv"
+  correlation_csv_filename: "spectral_composition_correlations.csv"
+  correlation_plot:
+    save: true
+    filename: "spectral_composition_correlations.png"
+    figure_size: [11, 6]
+    dpi: 300
+  fraction_scatter:
+    save: true
+    filename: "integrated_signal_vs_composition.png"
+    figure_size: [10, 5]
+    dpi: 300
+
+spectra:
+  y_label: "Mean reflectance"
+  line_width: 1.5
+  individual_line_color: "black"
+  figure_size: [10, 6]
+  dpi: 300
+  grid: true
+  grid_alpha: 0.3
+  legend_fontsize: 8
+  legend_columns: 2
+  save_individual_csv: true
+  save_individual_plots: true
+  save_combined_plot: true
+  combined_csv_filename: "all_mean_reflectance_spectra.csv"
+  combined_plot_filename: "all_mean_reflectance_spectra.png"
+  position_metadata_filename: "position_metadata.csv"
+
+roi_preview:
+  save: true
+  filename: "spectral_roi_positions.png"
+  figure_size: [9, 8]
+  dpi: 300
+  rectangle_color: "cyan"
+  rectangle_linewidth: 1.5
+  label_color: "white"
+  label_fontsize: 9
+
+rgb_image:
+  save: true
+  filename: "sample_rgb.png"
+  red_wavelength_nm: 650
+  green_wavelength_nm: 550
+  blue_wavelength_nm: 450
+  stretch_percentile_low: 1.0
+  stretch_percentile_high: 99.0
+
+
+tauc_analysis:
+  enabled: true
+
+  input_quantity: pseudo_absorbance
+
+  photon_energy:
+    minimum_ev: 1.2
+    maximum_ev: 3.5
+
+  transitions:
+    direct_allowed: true
+    indirect_allowed: true
+
+  save:
+    transformed_data_csv: true
+    individual_plots: true
+    combined_plot: true
+
+  fitting:
+    enabled: false
+    minimum_points: 50
+
+    direct_allowed:
+      energy_range_ev: [2.2, 2.5]
+
+    indirect_allowed:
+      energy_range_ev: [1.8, 2.5]
+
+pca_analysis:
+  n_components: 5
+  random_state: 42
+  scatter_max_points: 30000
+  reconstruction_components: [1, 2, 3, 5]
