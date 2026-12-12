@@ -14,6 +14,7 @@ from .spectral.msc import msc
 from .spectral.normalize import normalize
 from .spectral.resample import resample
 from .spectral.snv import snv
+from .intensity import scale
 
 
 class CubeProcessor:
@@ -47,6 +48,10 @@ class CubeProcessor:
             Clipped copy of the cube.
         """
         return clip(self._cube, *args, **kwargs)
+
+    def scale_intensity(self, factor):
+        """Divide cube intensities by a positive calibration scale factor."""
+        return scale(self._cube, factor)
 
     # ------------------------------------------------------------------
     # Spatial operations

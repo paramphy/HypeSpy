@@ -35,12 +35,17 @@ from .similarity import (
 
 from .clustering import (
     kmeans,
+    minibatch_kmeans,
     dbscan,
     agglomerative,
     spectral,
     gaussian_mixture,
 )
 
+from .bandgap import (BandgapResult, bandgap_from_cube, optimize_tauc_map,
+                      detect_tauc_edge, edge_centered_fit_range,
+                      optimize_tauc_spectrum, tauc_transform)
+from .optical import reflectance_to_pseudo_absorbance
 
 __all__ = [
     "CubeAnalyzer",
@@ -53,8 +58,17 @@ __all__ = [
     "spectral_angle",
     "spectral_correlation",
     "kmeans",
+    "minibatch_kmeans",
     "dbscan",
     "agglomerative",
     "spectral",
-    "gaussian_mixture"
+    "gaussian_mixture",
+    "BandgapResult",
+    "bandgap_from_cube",
+    "optimize_tauc_map",
+    "detect_tauc_edge",
+    "edge_centered_fit_range",
+    "optimize_tauc_spectrum",
+    "tauc_transform",
+    "reflectance_to_pseudo_absorbance",
 ]

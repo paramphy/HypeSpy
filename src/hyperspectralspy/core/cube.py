@@ -21,7 +21,7 @@ import numpy as np
 from hyperspectralspy.analysis import CubeAnalyzer
 from hyperspectralspy.preprocessing import CubeProcessor
 from hyperspectralspy.visualization import CubePlotter
-
+from hyperspectralspy.spatial.manager import SpatialAnalyzer
 
 class HyperspectralCube:
     """
@@ -65,6 +65,8 @@ class HyperspectralCube:
         self._preprocess = CubeProcessor(self)
         self._plot = CubePlotter(self)
         self.spectral_axis_name = spectral_axis_name
+
+        self._spatial = SpatialAnalyzer(self)
 
     # ------------------------------------------------------------------
     # Validation
@@ -689,3 +691,8 @@ class HyperspectralCube:
             metadata=metadata,
             name=self.name,
         )
+
+    @property
+    def spatial(self):
+        """Spatial analysis interface."""
+        return self._spatial

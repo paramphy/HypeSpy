@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core.cube import HyperspectralCube
+    from hyperspectralspy.core.cube import HyperspectralCube as HyperspectralCubeType
 
 
 def rotate(
@@ -52,6 +52,9 @@ def rotate(
     HyperspectralCube
         Rotated hyperspectral cube.
     """
+
+    # Import lazily to avoid the core -> preprocessing -> geometry cycle.
+    from hyperspectralspy.core import HyperspectralCube
 
     angle = angle % 360
 

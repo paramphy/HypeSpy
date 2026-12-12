@@ -47,3 +47,7 @@ Thumbs.db
 data/*
 
 results/*
+results_new/*
+*.zip
+
+archive/*

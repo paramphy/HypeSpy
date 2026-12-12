@@ -37,6 +37,7 @@ Current features include:
 - Clustering algorithms
 - Interactive visualization tools
 - Publication-ready plotting
+- Pixelwise and ROI Tauc-style optical bandgap fitting with manual or detected-edge fit windows
 - Extensible architecture for future algorithms
 
 ---
@@ -77,7 +78,9 @@ scores.plot.rgb()
 
 ## Documentation
 
-Full documentation and tutorials are currently under development.
+Bandgap fitting options and interpretation are described in the
+[bandgap analysis guide](docs/user-guide/bandgap_analysis.md), including fixed
+fit intervals and intervals derived from a detected Tauc edge.
 
 ---
 

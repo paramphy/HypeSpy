@@ -16,9 +16,10 @@ from .statistics import (
     cube_percentile,
     cube_std,
 )
-from .clustering import kmeans, dbscan, agglomerative, spectral, gaussian_mixture
+from .clustering import kmeans, minibatch_kmeans, dbscan, agglomerative, spectral, gaussian_mixture
 from .derivatives import spectral_derivative
 from .similarity import neighbour_spectral_similarity
+from .bandgap import bandgap_from_cube
 
 
 class CubeAnalyzer:
@@ -32,6 +33,14 @@ class CubeAnalyzer:
 
     def __init__(self, cube):
         self._cube = cube
+
+    def bandgap(self, **kwargs):
+        """Perform pixelwise Tauc-style bandgap analysis on this cube.
+
+        See :func:`hyperspectralspy.analysis.bandgap_from_cube` for supported
+        options, including fixed and automatically edge-centred fit windows.
+        """
+        return bandgap_from_cube(self._cube, **kwargs)
 
     # ---------------------------------------------------------
     # Statistics
@@ -109,6 +118,10 @@ class CubeAnalyzer:
             *args,
             **kwargs,
         )
+
+    def minibatch_kmeans(self, *args, **kwargs):
+        """Perform MiniBatch K-Means clustering."""
+        return minibatch_kmeans(self._cube, *args, **kwargs)
     
     def dbscan(
         self,

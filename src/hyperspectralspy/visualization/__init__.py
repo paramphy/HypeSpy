@@ -18,7 +18,14 @@ through:
 """
 
 from .plotter import CubePlotter
+import matplotlib.pyplot as plt
+
+
+def close_figure(figure):
+    """Close a figure created by HyperspectralSpy's plotting API."""
+    plt.close(figure)
 
 __all__ = [
     "CubePlotter",
+    "close_figure",
 ]

@@ -41,7 +41,10 @@ def _normalize_channel(
 
     if stretch:
 
-        low, high = np.percentile(image, percentiles)
+        finite = np.isfinite(image)
+        if not finite.any():
+            return np.zeros_like(image)
+        low, high = np.nanpercentile(image, percentiles)
 
         if high > low:
             image = np.clip(image, low, high)
@@ -51,8 +54,11 @@ def _normalize_channel(
 
     else:
 
-        minimum = image.min()
-        maximum = image.max()
+        finite = np.isfinite(image)
+        if not finite.any():
+            return np.zeros_like(image)
+        minimum = np.nanmin(image)
+        maximum = np.nanmax(image)
 
         if maximum > minimum:
             image = (image - minimum) / (maximum - minimum)
@@ -82,6 +88,34 @@ def _find_band_from_wavelength(
     """
 
     return int(np.argmin(np.abs(cube.wavelengths - wavelength)))
+
+
+def make_rgb_image(
+    cube,
+    *,
+    red=None,
+    green=None,
+    blue=None,
+    stretch=True,
+    percentiles=(2, 98),
+):
+    """Return a contrast-stretched RGB image and its selected band indices."""
+    if red is None:
+        red = _find_band_from_wavelength(cube, 650) if cube.wavelengths is not None else int(.75*cube.bands)
+    if green is None:
+        green = _find_band_from_wavelength(cube, 550) if cube.wavelengths is not None else int(.50*cube.bands)
+    if blue is None:
+        blue = _find_band_from_wavelength(cube, 450) if cube.wavelengths is not None else int(.25*cube.bands)
+    for band in (red, green, blue):
+        if band < 0 or band >= cube.bands:
+            raise IndexError(f"Band index {band} is out of range (0-{cube.bands-1}).")
+    channels = [
+        _normalize_channel(cube.band(band), stretch=stretch, percentiles=percentiles)
+        for band in (red, green, blue)
+    ]
+    rgb = np.dstack(channels)
+    rgb[~np.all(np.isfinite(rgb), axis=2)] = 0
+    return rgb, (red, green, blue)
 
 
 def plot_rgb(
@@ -128,67 +162,10 @@ def plot_rgb(
         Axes containing the RGB image.
     """
 
-    # ----------------------------------------------------------
-    # Automatic band selection
-    # ----------------------------------------------------------
-
-    if red is None or green is None or blue is None:
-
-        if cube.wavelengths is not None:
-
-            if red is None:
-                red = _find_band_from_wavelength(cube, 650)
-
-            if green is None:
-                green = _find_band_from_wavelength(cube, 550)
-
-            if blue is None:
-                blue = _find_band_from_wavelength(cube, 450)
-
-        else:
-
-            if red is None:
-                red = int(0.75 * cube.bands)
-
-            if green is None:
-                green = int(0.50 * cube.bands)
-
-            if blue is None:
-                blue = int(0.25 * cube.bands)
-
-    # ----------------------------------------------------------
-    # Validate bands
-    # ----------------------------------------------------------
-
-    for band in (red, green, blue):
-
-        if band < 0 or band >= cube.bands:
-
-            raise IndexError(f"Band index {band} is out of range " f"(0-{cube.bands-1}).")
-
-    # ----------------------------------------------------------
-    # Extract channels
-    # ----------------------------------------------------------
-
-    r = _normalize_channel(
-        cube.band(red),
-        stretch=stretch,
-        percentiles=percentiles,
+    rgb, (red, green, blue) = make_rgb_image(
+        cube, red=red, green=green, blue=blue,
+        stretch=stretch, percentiles=percentiles,
     )
-
-    g = _normalize_channel(
-        cube.band(green),
-        stretch=stretch,
-        percentiles=percentiles,
-    )
-
-    b = _normalize_channel(
-        cube.band(blue),
-        stretch=stretch,
-        percentiles=percentiles,
-    )
-
-    rgb = np.dstack((r, g, b))
 
     # ----------------------------------------------------------
     # Plot

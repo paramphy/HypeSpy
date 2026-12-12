@@ -58,7 +58,4 @@ def crop_bands(
     new_data = cube.data[:, :, mask]
     new_wavelengths = wavelengths[mask]
 
-    new_cube = cube._new_from_data(new_data)
-    new_cube.wavelengths = new_wavelengths
-
-    return new_cube
+    return cube._new_from_data(new_data, wavelengths=new_wavelengths)

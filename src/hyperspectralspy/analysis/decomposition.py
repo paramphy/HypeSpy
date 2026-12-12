@@ -68,6 +68,7 @@ def pca(
     n_components=3,
     whiten=False,
     random_state=None,
+    mask=None,
 ):
     """
     Perform Principal Component Analysis (PCA).
@@ -86,6 +87,10 @@ def pca(
     random_state : int or None, default=None
         Random seed passed to scikit-learn.
 
+    mask : ndarray of bool, optional
+        Spatial mask with shape (lines, samples). Only masked, fully finite
+        spectra are used to fit PCA. Scores outside the retained mask are NaN.
+
     Returns
     -------
     scores_cube : HyperspectralCube
@@ -101,8 +106,17 @@ def pca(
     if not 1 <= n_components <= bands:
         raise ValueError(f"n_components must be between 1 and {bands}.")
 
-    # Convert cube to (pixels, bands)
+    # Fit only complete spectra. PCA cannot consume NaNs; keeping the
+    # spatial score cube while excluding invalid pixels makes masking explicit.
     X = _flatten_cube(cube)
+    valid = np.all(np.isfinite(X), axis=1)
+    if mask is not None:
+        spatial_mask = np.asarray(mask, dtype=bool)
+        if spatial_mask.shape != (lines, samples):
+            raise ValueError("mask shape must match cube spatial dimensions.")
+        valid &= spatial_mask.ravel()
+    if valid.sum() < n_components:
+        raise ValueError("At least n_components valid spectra are required for PCA.")
 
     # Fit PCA
     model = PCA(
@@ -111,7 +125,9 @@ def pca(
         random_state=random_state,
     )
 
-    scores = model.fit_transform(X)
+    fitted_scores = model.fit_transform(X[valid])
+    scores = np.full((lines * samples, n_components), np.nan, dtype=fitted_scores.dtype)
+    scores[valid] = fitted_scores
 
     # Reshape scores back into cube format
     scores = scores.reshape(lines, samples, n_components)

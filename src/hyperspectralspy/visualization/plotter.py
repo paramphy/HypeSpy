@@ -16,6 +16,10 @@ from __future__ import annotations
 from .band import plot_band
 from .rgb import plot_rgb
 from .spectrum import plot_spectrum
+from .roi_overlay import plot_roi_overlay
+from .map import plot_map
+from .multi_spectrum import plot_spectra
+from .tauc import plot_tauc_fit
 
 
 class CubePlotter:
@@ -69,6 +73,22 @@ class CubePlotter:
             sample,
             **kwargs,
         )
+
+    def roi_overlay(self, circle_result, rois, **kwargs):
+        """Plot a detected film circle, its mask, and configured ROIs."""
+        return plot_roi_overlay(self._cube, circle_result, rois, **kwargs)
+
+    def map(self, image, **kwargs):
+        """Plot a two-dimensional analysis result as a spatial map."""
+        return plot_map(image, **kwargs)
+
+    def spectra(self, wavelengths, spectra, labels, **kwargs):
+        """Plot multiple spectra on a shared wavelength axis."""
+        return plot_spectra(wavelengths, spectra, labels, **kwargs)
+
+    def tauc_fit(self, energy_eV, quantity, transition, fit_result, **kwargs):
+        """Plot a Tauc spectrum with initial and refined ROI fits."""
+        return plot_tauc_fit(energy_eV, quantity, transition, fit_result, **kwargs)
 
     # ------------------------------------------------------------------
     # Representation
