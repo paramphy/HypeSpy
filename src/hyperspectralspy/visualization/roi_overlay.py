@@ -17,9 +17,9 @@ def plot_roi_overlay(
     x_direction=1,
     y_direction=1,
     figsize=(9, 8),
-    title="Detected film and configured ROIs",
+    title="Film mask and configured ROIs",
 ):
-    """Draw circle detection and physical-coordinate ROI rectangles.
+    """Draw a film mask boundary and physical-coordinate ROI rectangles.
 
     Each ROI is a mapping with ``label``, ``center_mm``, ``size_mm`` and
     optional ``angle_deg`` keys. Coordinates follow ``spatial.roi``.
@@ -27,22 +27,26 @@ def plot_roi_overlay(
     pixel_size_mm = float(pixel_size_mm)
     if not np.isfinite(pixel_size_mm) or pixel_size_mm <= 0:
         raise ValueError("pixel_size_mm must be finite and positive.")
-    ox, oy = origin_pixel_xy or circle_result.center_xy
+    ox, oy = circle_result.center_xy if origin_pixel_xy is None else origin_pixel_xy
     x_direction, y_direction = int(x_direction), int(y_direction)
     if x_direction not in (-1, 1) or y_direction not in (-1, 1):
         raise ValueError("x_direction and y_direction must be -1 or 1.")
 
     image = circle_result.reference_image
     fig, ax = plt.subplots(figsize=figsize)
-    ax.imshow(image, cmap="gray", origin="upper")
+    ax.imshow(image, origin="upper")
     overlay = np.zeros((*circle_result.mask.shape, 4), dtype=float)
     overlay[circle_result.mask] = (0.1, 0.85, 0.2, 0.18)
     ax.imshow(overlay, origin="upper")
     cx, cy = circle_result.center_xy
-    theta = np.linspace(0, 2*np.pi, 500)
-    ax.plot(cx + circle_result.radius*np.cos(theta),
-            cy + circle_result.radius*np.sin(theta), color="red", lw=1.8,
-            label="Fitted film boundary")
+    radius = getattr(circle_result, "radius", None)
+    if radius is None:
+        ax.contour(circle_result.mask.astype(float), levels=[0.5], colors="red", linewidths=1.8)
+        ax.plot([], [], color="red", lw=1.8, label="Manual film boundary")
+    else:
+        theta = np.linspace(0, 2*np.pi, 500)
+        ax.plot(cx + radius*np.cos(theta), cy + radius*np.sin(theta),
+                color="red", lw=1.8, label="Fitted film boundary")
     ax.plot(ox, oy, "c+", ms=10, mew=2, label="Physical origin")
 
     roi_centres = []

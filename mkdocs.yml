@@ -60,6 +60,7 @@ nav:
       - Visualization: user-guide/visualization.md
       - Preprocessing: user-guide/preprocessing.md
       - Analysis: user-guide/analysis.md
+      - Thickness Mapping: user-guide/thickness_mapping.md
       - Statistics: user-guide/statistics.md
       - Saving Data: user-guide/saving.md
       - Best Practices: user-guide/best-practices.md

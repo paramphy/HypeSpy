@@ -18,13 +18,29 @@ through:
 """
 
 from .analyzer import CubeAnalyzer
-
+from .bandgap import (
+    BandgapResult,
+    bandgap_from_cube,
+    detect_tauc_edge,
+    edge_centered_fit_range,
+    optimize_tauc_map,
+    optimize_tauc_spectrum,
+    tauc_transform,
+)
+from .clustering import (
+    agglomerative,
+    dbscan,
+    gaussian_mixture,
+    kmeans,
+    minibatch_kmeans,
+    spectral,
+)
 from .derivatives import (
-    spectral_derivative,
     first_derivative,
     second_derivative,
+    spectral_derivative,
 )
-
+from .optical import reflectance_to_pseudo_absorbance
 from .similarity import (
     NeighbourSimilarityResult,
     euclidean_distance,
@@ -32,20 +48,14 @@ from .similarity import (
     spectral_angle,
     spectral_correlation,
 )
-
-from .clustering import (
-    kmeans,
-    minibatch_kmeans,
-    dbscan,
-    agglomerative,
-    spectral,
-    gaussian_mixture,
+from .thickness import (
+    FringeDetectionResult,
+    SpectrumThicknessResult,
+    ThicknessMapResult,
+    detect_reflectance_fringes,
+    estimate_thickness_from_envelope,
+    estimate_thickness_map,
 )
-
-from .bandgap import (BandgapResult, bandgap_from_cube, optimize_tauc_map,
-                      detect_tauc_edge, edge_centered_fit_range,
-                      optimize_tauc_spectrum, tauc_transform)
-from .optical import reflectance_to_pseudo_absorbance
 
 __all__ = [
     "CubeAnalyzer",
@@ -71,4 +81,10 @@ __all__ = [
     "optimize_tauc_spectrum",
     "tauc_transform",
     "reflectance_to_pseudo_absorbance",
+    "FringeDetectionResult",
+    "SpectrumThicknessResult",
+    "ThicknessMapResult",
+    "detect_reflectance_fringes",
+    "estimate_thickness_from_envelope",
+    "estimate_thickness_map",
 ]

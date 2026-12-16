@@ -14,11 +14,13 @@ Examples
 from __future__ import annotations
 
 from .band import plot_band
-from .rgb import plot_rgb
-from .spectrum import plot_spectrum
-from .roi_overlay import plot_roi_overlay
+from .distribution import plot_distribution
+from .fringes import plot_fringe_detection
 from .map import plot_map
 from .multi_spectrum import plot_spectra
+from .rgb import plot_rgb
+from .roi_overlay import plot_roi_overlay
+from .spectrum import plot_spectrum
 from .tauc import plot_tauc_fit
 
 
@@ -89,6 +91,14 @@ class CubePlotter:
     def tauc_fit(self, energy_eV, quantity, transition, fit_result, **kwargs):
         """Plot a Tauc spectrum with initial and refined ROI fits."""
         return plot_tauc_fit(energy_eV, quantity, transition, fit_result, **kwargs)
+
+    def distribution(self, values, **kwargs):
+        """Plot a probability-density curve for finite analysis results."""
+        return plot_distribution(values, **kwargs)
+
+    def fringe_detection(self, result, **kwargs):
+        """Plot detected reflectance extrema and their diagnostic envelopes."""
+        return plot_fringe_detection(result, **kwargs)
 
     # ------------------------------------------------------------------
     # Representation

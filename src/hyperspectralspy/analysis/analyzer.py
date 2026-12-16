@@ -7,7 +7,11 @@ analysis interface for a HyperspectralCube.
 
 from __future__ import annotations
 
+from .bandgap import bandgap_from_cube
+from .clustering import agglomerative, dbscan, gaussian_mixture, kmeans, minibatch_kmeans, spectral
 from .decomposition import ica, nmf, pca, truncated_svd
+from .derivatives import spectral_derivative
+from .similarity import neighbour_spectral_similarity
 from .statistics import (
     cube_max,
     cube_mean,
@@ -16,10 +20,7 @@ from .statistics import (
     cube_percentile,
     cube_std,
 )
-from .clustering import kmeans, minibatch_kmeans, dbscan, agglomerative, spectral, gaussian_mixture
-from .derivatives import spectral_derivative
-from .similarity import neighbour_spectral_similarity
-from .bandgap import bandgap_from_cube
+from .thickness import estimate_thickness_map
 
 
 class CubeAnalyzer:
@@ -41,6 +42,14 @@ class CubeAnalyzer:
         options, including fixed and automatically edge-centred fit windows.
         """
         return bandgap_from_cube(self._cube, **kwargs)
+
+    def thickness_envelope(self, **kwargs):
+        """Estimate pixelwise thin-film thickness from reflectance fringes.
+
+        See :func:`hyperspectralspy.analysis.estimate_thickness_map` for
+        wavelength-window, fringe-detection, refractive-index, and mask options.
+        """
+        return estimate_thickness_map(self._cube, **kwargs)
 
     # ---------------------------------------------------------
     # Statistics

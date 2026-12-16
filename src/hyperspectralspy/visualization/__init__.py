@@ -18,6 +18,7 @@ through:
 """
 
 from .plotter import CubePlotter
+from .fringes import plot_fringe_detection
 import matplotlib.pyplot as plt
 
 
@@ -28,4 +29,5 @@ def close_figure(figure):
 __all__ = [
     "CubePlotter",
     "close_figure",
+    "plot_fringe_detection",
 ]

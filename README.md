@@ -82,6 +82,36 @@ Bandgap fitting options and interpretation are described in the
 [bandgap analysis guide](docs/user-guide/bandgap_analysis.md), including fixed
 fit intervals and intervals derived from a detected Tauc edge.
 
+The exploratory reflectance-fringe thickness estimator is described in the
+[thickness mapping guide](docs/user-guide/thickness_mapping.md).
+
+## Manual film masks
+
+`hyperspectralspy.utils.select_roi_mask` opens a Matplotlib window on an RGB
+image. Choose Circle, Rectangle, or Freeform, then drag over the pixels to
+include. Multiple shapes are combined. Undo removes the last shape; Reset
+clears the selection; Save ROI stores a reusable `.npz` mask; Load saved
+displays an existing mask for review; Use ROI accepts the displayed mask.
+Set `force_new=True` to disable loading a saved mask. The mask is checked
+against the RGB image dimensions before it can be reused.
+
+```python
+from hyperspectralspy.utils import select_roi_mask
+
+selection = select_roi_mask(
+    rgb_image,
+    save_path="results/film_roi_mask.npz",
+    force_new=False,
+    source_id="sample.hdr",
+)
+film_mask = selection.mask
+```
+
+The selector requires an interactive Matplotlib backend (for example Qt or
+Tk). In the CuS-ZnS workflow, set `FILM_MASK_MODE = "manual"` to use it;
+`FORCE_NEW_ROI = True` requires a new drawing. The selected mask centroid is
+the default origin for physical-coordinate ROIs.
+
 ---
 
 ## Contributing
