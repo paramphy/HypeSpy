@@ -13,7 +13,7 @@ from hyperspectralspy.io import ENVIReader
 from hyperspectralspy import HyperspectralCube
 
 
-CONFIG_FILE = Path("config.yaml")
+CONFIG_FILE = Path(__file__).resolve().parents[1] / "config.yaml"
 
 
 # ============================================================
