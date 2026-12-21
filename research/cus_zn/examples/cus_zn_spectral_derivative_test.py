@@ -35,7 +35,7 @@ from hyperspectralspy import HyperspectralCube
 # CONFIGURATION
 # ============================================================
 
-CONFIG_FILE = Path("config.yaml")
+CONFIG_FILE = Path(__file__).resolve().parents[1] / "config.yaml"
 
 
 # ============================================================

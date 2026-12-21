@@ -914,5 +914,5 @@ def main(config_path):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Unified CuS-ZnS hyperspectral analysis')
-    parser.add_argument('--config',type=Path,default=Path('config_cus_zn_master.yaml'))
+    parser.add_argument('--config',type=Path,default=Path(__file__).resolve().with_name('config_cus_zn_master.yaml'))
     args=parser.parse_args(); main(args.config)
