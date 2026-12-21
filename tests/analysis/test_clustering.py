@@ -16,7 +16,7 @@ def evaluate_clustering(cluster_cube, labels, threshold=0.90):
 
 def test_kmeans(benchmark_cube):
     cube, labels, _ = benchmark_cube
-    cluster_cube, model = cube.analysis.kmeans(
+    cluster_cube, _ = cube.analysis.kmeans(
         n_clusters=len(np.unique(labels)), random_state=42
     )
     score = evaluate_clustering(cluster_cube, labels)
@@ -41,7 +41,7 @@ def test_gaussian_mixture(benchmark_cube):
 
 def test_spectral_clustering(benchmark_cube):
     cube, labels, _ = benchmark_cube
-    cluster_cube, model = cube.analysis.spectral_clustering(
+    cluster_cube, model = cube.analysis.spectral(
         n_clusters=len(np.unique(labels)), random_state=42
     )
     evaluate_clustering(cluster_cube, labels, threshold=0.88)
@@ -50,7 +50,7 @@ def test_spectral_clustering(benchmark_cube):
 
 def test_dbscan(benchmark_cube):
     cube, labels, _ = benchmark_cube
-    cluster_cube, model = cube.analysis.dbscan(eps=20, min_samples=10)
+    cluster_cube, _ = cube.analysis.dbscan(eps=20, min_samples=10)
     prediction = cluster_cube.data.squeeze()
     unique = np.unique(prediction)
     assert len(unique) >= len(np.unique(labels))
@@ -58,7 +58,7 @@ def test_dbscan(benchmark_cube):
 
 
 @pytest.mark.parametrize(
-    "method", ["kmeans", "agglomerative", "spectral_clustering", "gaussian_mixture"]
+    "method", ["kmeans", "agglomerative", "spectral", "gaussian_mixture"]
 )
 def test_cluster_cube_metadata(benchmark_cube, method):
     cube, labels, _ = benchmark_cube
