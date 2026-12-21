@@ -44,7 +44,7 @@ Current features include:
 
 ## Current Status
 
-**Development Status:** Pre-Alpha (v0.0.1)
+**Development Status:** Pre-Alpha (v0.1.0)
 
 The project is under active development. Core functionality is available, but the API may change before the first stable release.
 
