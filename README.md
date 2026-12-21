@@ -123,3 +123,7 @@ Contributions, bug reports, feature requests, and feedback are welcome. If you'r
 ## License
 
 This project is licensed under the MIT License.
+
+## Research workflows
+
+Research-specific applications are maintained separately from the installable package. The CuS–ZnS combinatorial thin-film workflows and sample configuration are in [`research/cus_zn/`](research/cus_zn/). General package examples are in [`examples/`](examples/).
