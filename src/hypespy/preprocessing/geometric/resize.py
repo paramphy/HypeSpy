@@ -5,21 +5,10 @@ Resize a hyperspectral cube.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-
-import cv2
 import numpy as np
 
 if TYPE_CHECKING:
     from hypespy.core.cube import HyperspectralCube
-
-
-_INTERPOLATION = {
-    "nearest": cv2.INTER_NEAREST,
-    "linear": cv2.INTER_LINEAR,
-    "cubic": cv2.INTER_CUBIC,
-    "area": cv2.INTER_AREA,
-    "lanczos": cv2.INTER_LANCZOS4,
-}
 
 
 def resize(
@@ -73,12 +62,21 @@ def resize(
     if samples <= 0:
         raise ValueError("'samples' must be greater than zero.")
 
+    import cv2
+
+    interpolation_methods = {
+        "nearest": cv2.INTER_NEAREST,
+        "linear": cv2.INTER_LINEAR,
+        "cubic": cv2.INTER_CUBIC,
+        "area": cv2.INTER_AREA,
+        "lanczos": cv2.INTER_LANCZOS4,
+    }
     interpolation = interpolation.lower()
 
-    if interpolation not in _INTERPOLATION:
+    if interpolation not in interpolation_methods:
         raise ValueError(
             f"Unknown interpolation '{interpolation}'. "
-            f"Supported methods are: {list(_INTERPOLATION.keys())}"
+            f"Supported methods are: {list(interpolation_methods.keys())}"
         )
 
     bands = cube.shape[2]
@@ -88,7 +86,7 @@ def resize(
         dtype=cube.data.dtype,
     )
 
-    interp = _INTERPOLATION[interpolation]
+    interp = interpolation_methods[interpolation]
 
     for band in range(bands):
 
