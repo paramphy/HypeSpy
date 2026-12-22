@@ -3,7 +3,7 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hyperspectralspy"
+name = "hypespy"
 version = "0.1.0"
 description = "An open-source Python framework for reproducible hyperspectral image analysis."
 readme = "README.md"
@@ -82,14 +82,14 @@ docs = [
 ]
 
 all = [
-    "hyperspectralspy[image,ml,interactive,io,dev,docs]"
+    "hypespy[image,ml,interactive,io,dev,docs]"
 ]
 
 [project.urls]
-Homepage = "https://github.com/paramphy/HyperspectralSpy"
-Repository = "https://github.com/paramphy/HyperspectralSpy"
-Issues = "https://github.com/paramphy/HyperspectralSpy/issues"
-Documentation = "https://hyperspectralspy.readthedocs.io"
+Homepage = "https://github.com/paramphy/HypeSpy"
+Repository = "https://github.com/paramphy/HypeSpy"
+Issues = "https://github.com/paramphy/HypeSpy/issues"
+Documentation = "https://paramphy.github.io/HypeSpy/"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

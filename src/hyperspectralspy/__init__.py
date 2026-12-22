@@ -1,28 +1,8 @@
-"""
-HyperspectralSpy
-================
+"""Backward-compatible import alias for the former package name."""
 
-A Python library for hyperspectral image analysis.
+import hypespy as _hypespy
+from hypespy import *  # noqa: F401,F403
+from hypespy import __version__
 
-The public API is intentionally small.
-
-Examples
---------
->>> import hyperspectralspy as hs
-
->>> cube = hs.load("sample.bil")
-
->>> cube.band(20)
-
->>> cube.spectrum(100, 50)
-"""
-
-from .core import HyperspectralCube
-from .loaders import load
-from .version import __version__
-
-__all__ = [
-    "HyperspectralCube",
-    "load",
-    "__version__",
-]
+__path__ = _hypespy.__path__
+__all__ = getattr(_hypespy, "__all__", [])

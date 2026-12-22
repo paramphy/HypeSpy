@@ -1,6 +1,6 @@
-# HyperSpecPy
+# HypeSpy
 
-**HyperSpecPy** is an open-source Python library for working with hyperspectral image
+**HypeSpy** is an open-source Python library for working with hyperspectral image
 cubes. It provides an object-oriented interface for loading ENVI data, inspecting
 wavelength-calibrated cubes, visualising spectra and images, preprocessing data, and
 performing scientific analysis.
@@ -38,14 +38,14 @@ Python 3.11 or newer is required. A virtual environment is recommended.
 If a release is available on PyPI:
 
 ```bash
-python -m pip install hyperspectralspy
+python -m pip install hypespy
 ```
 
 To use the current source repository instead:
 
 ```bash
-git clone https://github.com/paramphy/HyperSpecPy.git
-cd HyperSpecPy
+git clone https://github.com/paramphy/HypeSpy.git
+cd HypeSpy
 python -m venv .venv
 ```
 
@@ -110,7 +110,7 @@ data type and byte-order information. Pass either the `.hdr` file or the corresp
 ### 2. Load and inspect the cube
 
 ```python
-import hyperspectralspy as hs
+import hypespy as hs
 
 cube = hs.load("path/to/sample.hdr")
 
@@ -193,7 +193,7 @@ mkdocs build --strict
 ## Repository layout
 
 ```text
-src/hyperspectralspy/   Installable Python package
+src/hypespy/   Installable Python package
 tests/                  Unit, integration and scientific tests
 examples/               Small examples of the public package API
 research/cus_zn/        CuS–ZnS sample-specific research workflows and configuration
@@ -240,4 +240,4 @@ tests for behavioural changes and document scientific assumptions where relevant
 
 ## License
 
-HyperSpecPy is distributed under the MIT License. See [LICENSE](LICENSE).
+HypeSpy is distributed under the MIT License. See [LICENSE](LICENSE).
