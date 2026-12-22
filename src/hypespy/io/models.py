@@ -1,5 +1,5 @@
 """
-Data models used by the HyperspectralSpy IO package.
+Data models used by the HypeSpy IO package.
 
 This module defines structured representations of metadata
 read from supported hyperspectral file formats.
