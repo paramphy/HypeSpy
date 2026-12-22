@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from scipy.ndimage import gaussian_filter1d
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core.cube import HyperspectralCube
+    from hypespy.core.cube import HyperspectralCube
 
 
 def gaussian(
