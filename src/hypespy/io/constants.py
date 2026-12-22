@@ -1,5 +1,5 @@
 """
-Constants used by the HyperspectralSpy IO package.
+Constants used by the HypeSpy IO package.
 
 This module centralizes file format constants and lookup tables
 used by the supported hyperspectral readers.
