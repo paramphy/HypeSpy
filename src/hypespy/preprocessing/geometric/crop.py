@@ -1,5 +1,5 @@
 """
-Spatial cropping routines for HyperspectralSpy.
+Spatial cropping routines for HypeSpy.
 
 This module provides cropping operations for HyperspectralCube objects.
 """
