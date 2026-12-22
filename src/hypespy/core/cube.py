@@ -9,7 +9,7 @@ The cube follows the convention:
 
     (lines, samples, bands)
 
-and serves as the central object throughout HyperspectralSpy.
+and serves as the central object throughout HypeSpy.
 """
 
 from __future__ import annotations
@@ -18,10 +18,10 @@ from typing import Any
 
 import numpy as np
 
-from hyperspectralspy.analysis import CubeAnalyzer
-from hyperspectralspy.preprocessing import CubeProcessor
-from hyperspectralspy.visualization import CubePlotter
-from hyperspectralspy.spatial.manager import SpatialAnalyzer
+from hypespy.analysis import CubeAnalyzer
+from hypespy.preprocessing import CubeProcessor
+from hypespy.visualization import CubePlotter
+from hypespy.spatial.manager import SpatialAnalyzer
 
 class HyperspectralCube:
     """
