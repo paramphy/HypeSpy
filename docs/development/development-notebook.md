@@ -1,10 +1,10 @@
-# HyperspectralSpy Development Notebook
+# HypeSpy Development Notebook
 
 ---
 
 ## Project
 
-HyperspectralSpy
+HypeSpy
 
 **Start Date:** 15 July 2026
 
@@ -65,7 +65,7 @@ The `HyperspectralCube` will become the foundation of the framework. Every algor
 
 The project will prioritize software architecture over rapid feature development. Each component will be designed, reviewed, documented, and tested before implementation.
 
-# HyperspectralSpy Development Notebook
+# HypeSpy Development Notebook
 
 **Date:** 2026-07-17
 
@@ -73,7 +73,7 @@ The project will prioritize software architecture over rapid feature development
 
 # Development Session Summary
 
-Today's work focused on designing the foundation of the HyperspectralSpy package. Rather than implementing isolated functions, the emphasis was placed on creating a clean, maintainable architecture suitable for an open-source scientific library.
+Today's work focused on designing the foundation of the HypeSpy package. Rather than implementing isolated functions, the emphasis was placed on creating a clean, maintainable architecture suitable for an open-source scientific library.
 
 ## Objectives
 
@@ -91,7 +91,7 @@ Current project structure:
 
 ```text
 src/
-└── hyperspectralspy/
+└── hypespy/
     ├── core/
     │   ├── __init__.py
     │   └── cube.py
@@ -166,7 +166,7 @@ Hierarchy:
 
 ```
 Exception
-    └── HyperspectralSpyIOError
+    └── HypeSpyIOError
             ├── MissingFileError
             ├── InvalidHeaderError
             ├── UnsupportedDataTypeError
@@ -469,13 +469,13 @@ Next development session
 Create
 
 ```
-hyperspectralspy/__init__.py
+hypespy/__init__.py
 ```
 
 Expose
 
 ```
-import hyperspectralspy as hs
+import hypespy as hs
 ```
 
 ---
@@ -545,13 +545,13 @@ The project has now moved beyond prototype code.
 The architecture has been established and future development will focus on expanding functionality while preserving a stable and maintainable API suitable for open-source release and publication on PyPI.
 
 
-# HyperspectralSpy Development Notebook
+# HypeSpy Development Notebook
 
 **Date:** 20 July 2026
 
 ## Project Status
 
-Today's work focused on expanding the core capabilities of HyperspectralSpy and establishing the software architecture for future development. The library is now progressing from a collection of analysis utilities into a structured and maintainable scientific Python package.
+Today's work focused on expanding the core capabilities of HypeSpy and establishing the software architecture for future development. The library is now progressing from a collection of analysis utilities into a structured and maintainable scientific Python package.
 
 ---
 
@@ -559,7 +559,7 @@ Today's work focused on expanding the core capabilities of HyperspectralSpy and 
 
 Current development target:
 
-**HyperspectralSpy v0.1**
+**HypeSpy v0.1**
 
 This version establishes the core framework of the library, including data handling, visualization, statistical analysis, preprocessing, and the initial software testing infrastructure.
 
@@ -696,7 +696,7 @@ Supports:
 # Current Library Structure
 
 ```
-HyperspectralSpy
+HypeSpy
 │
 ├── IO
 │
@@ -815,7 +815,7 @@ These principles will support future expansion into advanced hyperspectral analy
 Primary objectives:
 
 1. Learn pytest fixtures (`conftest.py`)
-2. Build the first real HyperspectralSpy test suite
+2. Build the first real HypeSpy test suite
 3. Test:
    - HyperspectralCube
    - Analysis
@@ -829,7 +829,7 @@ Feature development (e.g., smoothing and advanced preprocessing) will resume aft
 
 # Summary
 
-Today's session marked an important transition in the development of HyperspectralSpy.
+Today's session marked an important transition in the development of HypeSpy.
 
 The library now includes:
 
@@ -841,7 +841,7 @@ The library now includes:
 
 The next phase will focus on software quality, reproducibility, and continuous integration before expanding the analytical capabilities of the library.
 
-# HyperspectralSpy Development Log
+# HypeSpy Development Log
 
 ## Date
 2026-07-22
@@ -852,7 +852,7 @@ The next phase will focus on software quality, reproducibility, and continuous i
 
 ## Overview
 
-Implemented the initial **Spectral Preprocessing** framework for HyperspectralSpy. Unlike geometric preprocessing, spectral preprocessing operates **only along the spectral (wavelength) dimension** of the hyperspectral cube. Spatial information is intentionally preserved.
+Implemented the initial **Spectral Preprocessing** framework for HypeSpy. Unlike geometric preprocessing, spectral preprocessing operates **only along the spectral (wavelength) dimension** of the hyperspectral cube. Spatial information is intentionally preserved.
 
 The preprocessing architecture is now divided into three categories:
 
@@ -1548,7 +1548,7 @@ Several implementation issues were resolved.
 # Current Project Status
 
 ```text
-HyperspectralSpy
+HypeSpy
 
 IO
 ✔ Complete
@@ -1613,18 +1613,18 @@ Highlights include:
 - Generalization of the HyperspectralCube to support arbitrary spectral axes.
 - Establishment of the analysis testing framework.
 
-The project has now transitioned from primarily handling hyperspectral data to performing advanced hyperspectral analysis, marking the beginning of the analytical capabilities of HyperspectralSpy.
+The project has now transitioned from primarily handling hyperspectral data to performing advanced hyperspectral analysis, marking the beginning of the analytical capabilities of HypeSpy.
 
-# HyperspectralSpy Development Notebook
+# HypeSpy Development Notebook
 **Date:** 2026-07-20
 
 ---
 
 # Documentation Sprint — Day 1
 
-Today's work focused on establishing the complete documentation infrastructure for HyperspectralSpy. Rather than writing isolated pages, the goal was to design a documentation system that can scale as the project grows while remaining largely synchronized with the source code through automatic API generation.
+Today's work focused on establishing the complete documentation infrastructure for HypeSpy. Rather than writing isolated pages, the goal was to design a documentation system that can scale as the project grows while remaining largely synchronized with the source code through automatic API generation.
 
-This marks the transition of HyperspectralSpy from a research codebase toward a polished open-source scientific software project.
+This marks the transition of HypeSpy from a research codebase toward a polished open-source scientific software project.
 
 ---
 
@@ -1657,7 +1657,7 @@ mkdocs serve
 
 Established the overall philosophy of the documentation.
 
-The documentation should teach users **how to think in HyperspectralSpy**, rather than simply documenting functions.
+The documentation should teach users **how to think in HypeSpy**, rather than simply documenting functions.
 
 Documentation hierarchy:
 
@@ -1716,7 +1716,7 @@ Completed the documentation landing page.
 Major sections include:
 
 - Introduction
-- Why HyperspectralSpy?
+- Why HypeSpy?
 - Design Philosophy
 - Typical Workflow
 - Features
@@ -1752,7 +1752,7 @@ Created a complete first-use workflow.
 
 Topics include:
 
-- Importing HyperspectralSpy
+- Importing HypeSpy
 - Loading data
 - Inspecting a cube
 - Viewing metadata
@@ -1801,7 +1801,7 @@ The User Guide focuses on concepts rather than API details.
 
 Created the introductory chapter explaining:
 
-- Philosophy of HyperspectralSpy
+- Philosophy of HypeSpy
 - Scientific object-oriented workflows
 - Why the library revolves around the HyperspectralCube
 - Typical analysis workflow
@@ -1958,7 +1958,7 @@ Remaining work before Version 0.1:
 
 Today's work significantly changed the maturity of the project.
 
-Rather than simply documenting code, the documentation now communicates the philosophy behind HyperspectralSpy and establishes a coherent learning path for new users.
+Rather than simply documenting code, the documentation now communicates the philosophy behind HypeSpy and establishes a coherent learning path for new users.
 
 The project is beginning to resemble mature scientific Python libraries such as NumPy, scikit-image, xarray, and RamanSPy in terms of documentation structure.
 
