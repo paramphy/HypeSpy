@@ -1,5 +1,5 @@
 """
-Shared pytest fixtures for HyperspectralSpy.
+Shared pytest fixtures for HypeSpy.
 """
 
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import hyperspectralspy as hs
+import hypespy as hs
 
 TEST_DATA = Path(__file__).parent / "data"
 
