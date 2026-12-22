@@ -1,3 +1,3 @@
 # Preprocessing
 
-::: hyperspectralspy.preprocessing
+::: hypespy.preprocessing
