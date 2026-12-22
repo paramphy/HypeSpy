@@ -10,7 +10,7 @@ import numpy as np
 from scipy.interpolate import interp1d
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core.cube import HyperspectralCube
+    from hypespy.core.cube import HyperspectralCube
 
 
 def resample(
