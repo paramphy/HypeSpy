@@ -1,3 +1,3 @@
 # IO
 
-::: hyperspectralspy.io
+::: hypespy.io
