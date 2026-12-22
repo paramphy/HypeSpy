@@ -7,7 +7,7 @@
 The optimiser keeps the fit-window width fixed while it shifts the midpoint to maximise R-squared. Choose its starting interval in either of two ways:
 
 - **Manual interval:** pass two increasing photon energies in eV, such as `fit_range_eV=(2.25, 2.75)`. This keeps the previous fixed-range workflow.
-- **Detected-edge interval:** pass `fit_range_eV=None` (the package default). HyperspectralSpy detects the strongest positive slope in a smoothed Tauc spectrum, then starts with an interval extending 30% of the detected edge energy on either side. Set `edge_window_fraction` to change the fraction and `edge_search_range_eV=(low, high)` to constrain the edge search.
+- **Detected-edge interval:** pass `fit_range_eV=None` (the package default). HypeSpy detects the strongest positive slope in a smoothed Tauc spectrum, then starts with an interval extending 30% of the detected edge energy on either side. Set `edge_window_fraction` to change the fraction and `edge_search_range_eV=(low, high)` to constrain the edge search.
 
 Detected-edge example:
 
@@ -33,7 +33,7 @@ result = cube.analysis.bandgap(
 )
 ```
 
-For the standalone CuS-ZnS workflow, set `TAUC_FIT_RANGE_MODE` near the top of `cus_zn_analysis_hyperspectralspy_only.py` to `"auto_edge"` or `"manual"`. Automatic mode detects one starting edge from the film-wide mean pseudo-absorbance and shares its initial fit range between the ROI fits and pixelwise map. Manual mode shares `TAUC_MANUAL_FIT_RANGE_EV` between them. Each ROI or pixel then optimises its own window midpoint against its own spectrum. The selected mode and resolved shared range are recorded in the analysis settings and summaries.
+For the standalone CuS-ZnS workflow, set `TAUC_FIT_RANGE_MODE` near the top of `cus_zn_analysis_hypespy_only.py` to `"auto_edge"` or `"manual"`. Automatic mode detects one starting edge from the film-wide mean pseudo-absorbance and shares its initial fit range between the ROI fits and pixelwise map. Manual mode shares `TAUC_MANUAL_FIT_RANGE_EV` between them. Each ROI or pixel then optimises its own window midpoint against its own spectrum. The selected mode and resolved shared range are recorded in the analysis settings and summaries.
 
 For a single ROI spectrum, `optimize_tauc_spectrum()` uses the corresponding `initial_fit_range_eV` argument: pass `(low, high)` for manual mode or `None` for edge-centred mode. It detects and reports an edge for diagnostics in both modes, but the detected edge only determines the initial interval when no manual range is supplied.
 
