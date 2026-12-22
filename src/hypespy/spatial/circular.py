@@ -171,7 +171,7 @@ def detect_circular_film(
     elif reference == "rgb":
         if cube.wavelengths is None:
             raise ValueError("RGB boundary detection requires calibrated wavelengths.")
-        from hyperspectralspy.visualization.rgb import make_rgb_image
+        from hypespy.visualization.rgb import make_rgb_image
         channel_indices = tuple(
             int(np.argmin(np.abs(cube.wavelengths - wavelength)))
             for wavelength in (650.0, 550.0, 450.0)
