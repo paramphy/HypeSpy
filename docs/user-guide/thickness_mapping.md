@@ -1,6 +1,6 @@
 # Exploratory reflectance-fringe thickness mapping
 
-HyperspectralSpy provides an exploratory thickness estimator based on the
+HypeSpy provides an exploratory thickness estimator based on the
 spacing of reflectance extrema in inverse wavelength. It fits fringe order
 against `1 / wavelength` for maxima and minima separately, compares the two
 optical-thickness estimates, and divides by each supplied refractive index.
@@ -27,7 +27,7 @@ For an individual pixel, call `estimate_thickness_from_envelope` or inspect
 `detect_reflectance_fringes` to obtain extrema and upper/lower envelope arrays:
 
 ```python
-from hyperspectralspy.analysis import (
+from hypespy.analysis import (
     detect_reflectance_fringes,
     estimate_thickness_from_envelope,
 )
