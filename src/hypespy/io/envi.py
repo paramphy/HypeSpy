@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from hyperspectralspy.core import HyperspectralCube
+from hypespy.core import HyperspectralCube
 
 from .base import BaseReader
 from .constants import ENVI_DTYPE_MAP, SUPPORTED_INTERLEAVES
