@@ -5,7 +5,7 @@ from __future__ import annotations
 import matplotlib.pyplot as plt
 import numpy as np
 
-from hyperspectralspy.analysis.bandgap import tauc_transform
+from hypespy.analysis.bandgap import tauc_transform
 
 
 def plot_tauc_fit(energy_eV, quantity, transition, fit_result, *, label="ROI",
