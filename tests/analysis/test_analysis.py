@@ -142,7 +142,7 @@ class TestICA:
 
         assert isinstance(model, FastICA)
 
-    @pytest.mark.parametrize("n_components", [0, -1, 100])
+    @pytest.mark.parametrize("n_components", [0, -1, 151])
     def test_invalid_n_components(
         self,
         cube,
@@ -184,7 +184,7 @@ class TestTruncatedSVD:
 
         assert isinstance(model, TruncatedSVD)
 
-    @pytest.mark.parametrize("n_components", [0, -1, 100])
+    @pytest.mark.parametrize("n_components", [0, -1, 151])
     def test_invalid_n_components(
         self,
         cube,
