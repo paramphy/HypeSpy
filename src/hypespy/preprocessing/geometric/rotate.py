@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 if TYPE_CHECKING:
-    from hypespy.core.cube import HyperspectralCube as HyperspectralCubeType
+    from hypespy.core.cube import HyperspectralCube
 
 
 def rotate(
