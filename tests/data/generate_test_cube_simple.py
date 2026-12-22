@@ -8,7 +8,7 @@ This script creates:
 The dataset is intentionally small so that it is suitable for
 unit tests and GitHub Actions.
 
-Author: HyperspectralSpy
+Author: HypeSpy
 """
 
 from pathlib import Path
