@@ -1,5 +1,5 @@
 """
-Preprocessing module for HyperspectralSpy.
+Preprocessing module for HypeSpy.
 
 This module provides preprocessing routines for hyperspectral data,
 including:
