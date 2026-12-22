@@ -21,8 +21,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from hyperspectralspy import HyperspectralCube
-from hyperspectralspy.io import ENVIReader
+from hypespy import HyperspectralCube
+from hypespy.io import ENVIReader
 
 
 def read_reflectance_scale_factor(hdr_path):
