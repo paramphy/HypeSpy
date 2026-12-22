@@ -1,4 +1,4 @@
-# Contributing to HyperspectralSpy
+# Contributing to HypeSpy
 
 Thank you for your interest in contributing.
 
@@ -21,7 +21,7 @@ Thank you for your interest in contributing.
 
 ## Philosophy
 
-HyperspectralSpy emphasizes:
+HypeSpy emphasizes:
 
 - reproducibility
 - readability
