@@ -8,7 +8,7 @@ preprocessing methods and retain a copy of the source header and acquisition met
 ## Verify calibration and scaling
 
 Before interpreting spectra, confirm wavelength units, reflectance or radiance scaling,
-bad-band ranges and instrument calibration. HyperSpecPy does not infer all instrument-
+bad-band ranges and instrument calibration. HypeSpy does not infer all instrument-
 specific calibration steps automatically.
 
 ## Check array conventions
