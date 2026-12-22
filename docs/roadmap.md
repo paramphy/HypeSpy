@@ -1,6 +1,6 @@
 # Project roadmap
 
-HyperSpecPy is actively developed. This page describes broad development directions,
+HypeSpy is actively developed. This page describes broad development directions,
 not guaranteed release dates or commitments.
 
 ## Current focus
