@@ -1,13 +1,13 @@
 # Contributing
 
-Contributions to HyperSpecPy are welcome, including bug reports, scientific validation,
+Contributions to HypeSpy are welcome, including bug reports, scientific validation,
 documentation, examples and code.
 
 ## Development environment
 
 ```bash
-git clone https://github.com/paramphy/HyperSpecPy.git
-cd HyperSpecPy
+git clone https://github.com/paramphy/HypeSpy.git
+cd HypeSpy
 python -m venv .venv
 ```
 
