@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core.cube import HyperspectralCube
+    from hypespy.core.cube import HyperspectralCube
 
 
 def vector(cube: HyperspectralCube) -> HyperspectralCube:
