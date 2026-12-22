@@ -5,8 +5,6 @@ Rotate a hyperspectral cube.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-
-import cv2
 import numpy as np
 
 if TYPE_CHECKING:
@@ -17,8 +15,8 @@ def rotate(
     cube: HyperspectralCube,
     angle: float,
     keep_size: bool = True,
-    interpolation: int = cv2.INTER_LINEAR,
-    border_mode: int = cv2.BORDER_CONSTANT,
+    interpolation: int | None = None,
+    border_mode: int | None = None,
     border_value: float = 0,
 ) -> HyperspectralCube:
     """
@@ -79,6 +77,12 @@ def rotate(
     # ----------------------------------------------------------
 
     else:
+        import cv2
+
+        if interpolation is None:
+            interpolation = cv2.INTER_LINEAR
+        if border_mode is None:
+            border_mode = cv2.BORDER_CONSTANT
 
         lines, samples, bands = cube.shape
 
