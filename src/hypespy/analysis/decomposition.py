@@ -1,5 +1,5 @@
 """
-Matrix decomposition algorithms for HyperspectralSpy.
+Matrix decomposition algorithms for HypeSpy.
 
 This module provides dimensionality reduction and matrix
 decomposition algorithms for hyperspectral data.
