@@ -1,5 +1,5 @@
 """
-Analysis module for HyperspectralSpy.
+Analysis module for HypeSpy.
 
 This module provides analysis routines for hyperspectral data,
 including:
