@@ -38,7 +38,7 @@ class CubeAnalyzer:
     def bandgap(self, **kwargs):
         """Perform pixelwise Tauc-style bandgap analysis on this cube.
 
-        See :func:`hyperspectralspy.analysis.bandgap_from_cube` for supported
+        See :func:`hypespy.analysis.bandgap_from_cube` for supported
         options, including fixed and automatically edge-centred fit windows.
         """
         return bandgap_from_cube(self._cube, **kwargs)
@@ -46,7 +46,7 @@ class CubeAnalyzer:
     def thickness_envelope(self, **kwargs):
         """Estimate pixelwise thin-film thickness from reflectance fringes.
 
-        See :func:`hyperspectralspy.analysis.estimate_thickness_map` for
+        See :func:`hypespy.analysis.estimate_thickness_map` for
         wavelength-window, fringe-detection, refractive-index, and mask options.
         """
         return estimate_thickness_map(self._cube, **kwargs)
