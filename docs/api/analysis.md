@@ -1,3 +1,3 @@
 # ANALYSIS
 
-::: hyperspectralspy.analysis
+::: hypespy.analysis
