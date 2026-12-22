@@ -1,5 +1,5 @@
 """
-Shared assertion helpers for HyperspectralSpy tests.
+Shared assertion helpers for HypeSpy tests.
 """
 
 from __future__ import annotations
