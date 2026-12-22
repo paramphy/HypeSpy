@@ -54,7 +54,7 @@ from hyperspectralspy.analysis.clustering import (
 # CONFIGURATION
 # ============================================================
 
-CONFIG_FILE = Path("config.yaml")
+CONFIG_FILE = Path(__file__).resolve().parents[1] / "config.yaml"
 
 RANDOM_STATE = 42
 

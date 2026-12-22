@@ -409,9 +409,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path(
-            "config.yaml"
-        ),
+        default=Path(__file__).resolve().parents[1] / "config.yaml",
     )
 
     parser.add_argument(

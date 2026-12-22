@@ -1,125 +1,243 @@
-# HyperspectralSpy
+# HyperSpecPy
 
-<center>
-<img src="logo.png" alt="drawing" width="200">
-</center>
+**HyperSpecPy** is an open-source Python library for working with hyperspectral image
+cubes. It provides an object-oriented interface for loading ENVI data, inspecting
+wavelength-calibrated cubes, visualising spectra and images, preprocessing data, and
+performing scientific analysis.
 
-*A modern Python library for hyperspectral image analysis, preprocessing, visualization, and machine learning.*
+The package is developed for reproducible scientific workflows, with applications in
+materials science, optical spectroscopy, remote sensing, and laboratory hyperspectral
+imaging.
 
-HyperspectralSpy is an open-source Python package designed to simplify the analysis of hyperspectral imaging data through an intuitive, object-oriented interface. It provides a consistent workflow for loading, visualizing, preprocessing, analyzing, and interpreting hyperspectral datasets while promoting reproducible scientific research.
+> **Project status:** pre-alpha, version 0.1.0. The API is still evolving. Validate
+> scientific results against independent measurements and inspect analysis diagnostics
+> before drawing physical conclusions.
 
-The project is developed with a strong emphasis on readability, modularity, and extensibility, making it suitable for both exploratory data analysis and automated scientific workflows.
+## What is included
 
----
+- ENVI data loading (BIL, BSQ and BIP interleaves).
+- A `HyperspectralCube` data model using the array convention
+  `(lines, samples, bands)`.
+- RGB, band, spectrum, map and distribution visualisation.
+- Spectral and spatial preprocessing.
+- Descriptive statistics and dimensionality reduction (PCA, ICA, NMF and SVD).
+- Clustering and spectral similarity methods.
+- Spectral derivatives, Tauc-style bandgap fitting and exploratory reflectance-fringe
+  thickness estimation.
+- Reusable ROI and mask-selection utilities.
 
-## Why HyperspectralSpy?
-
-Hyperspectral imaging is used across many research fields including materials science, remote sensing, biomedical imaging, agriculture, food science, and environmental monitoring. Despite the growing availability of hyperspectral instruments, there is still a lack of lightweight, user-friendly Python libraries that provide a unified workflow from data loading to advanced analysis.
-
-HyperspectralSpy aims to bridge that gap by providing a modern Python API built specifically for hyperspectral data analysis.
-
----
-
-## Features
-<center>
-<img src="diagram.png" alt="drawing" width="400">
-</center>
-
-Current features include:
-
-- ENVI hyperspectral data support
-- Object-oriented data model
-- Spectral preprocessing
-- Statistical analysis
-- Principal Component Analysis (PCA)
-- Independent Component Analysis (ICA)
-- Non-negative Matrix Factorization (NMF)
-- Clustering algorithms
-- Interactive visualization tools
-- Publication-ready plotting
-- Pixelwise and ROI Tauc-style optical bandgap fitting with manual or detected-edge fit windows
-- Extensible architecture for future algorithms
-
----
-
-## Current Status
-
-**Development Status:** Pre-Alpha (v0.1.0)
-
-The project is under active development. Core functionality is available, but the API may change before the first stable release.
-
----
+Some analysis and visualisation functions depend on optional extras. See
+[Installation](#installation) and [Optional dependencies](#optional-dependencies).
 
 ## Installation
 
+Python 3.11 or newer is required. A virtual environment is recommended.
+
+### Install the package
+
+If a release is available on PyPI:
+
 ```bash
-pip install hyperspectralspy
+python -m pip install hyperspectralspy
 ```
 
----
+To use the current source repository instead:
 
-## Quick Example
+```bash
+git clone https://github.com/paramphy/HyperSpecPy.git
+cd HyperSpecPy
+python -m venv .venv
+```
+
+Activate the environment:
+
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+```bash
+source .venv/bin/activate
+```
+
+Install the package in editable mode:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e .
+```
+
+### Optional dependencies
+
+Install only the extras needed by your workflow:
+
+| Extra | Adds |
+|---|---|
+| `ml` | scikit-learn and UMAP; PCA, ICA, NMF, SVD and clustering workflows |
+| `image` | scikit-image and OpenCV |
+| `io` | h5py and tifffile |
+| `interactive` | napari and PyQt6 |
+| `dev` | pytest, coverage, Ruff, Black, mypy, build and twine |
+| `docs` | MkDocs, Material theme, mkdocstrings and Markdown extensions |
+
+For example:
+
+```bash
+python -m pip install -e ".[ml]"
+python -m pip install -e ".[ml,dev]"
+python -m pip install -e ".[all]"
+```
+
+The repository test suite uses the ML extra. Install it before running tests.
+
+## Quick start
+
+### 1. Prepare an ENVI dataset
+
+An ENVI dataset normally consists of a header file and its matching binary data file.
+For example:
+
+```text
+sample.hdr
+sample.bil
+```
+
+The header and binary file must have matching dimensions and compatible interleave,
+data type and byte-order information. Pass either the `.hdr` file or the corresponding
+`.bil`, `.bsq` or `.bip` file to the loader.
+
+### 2. Load and inspect the cube
 
 ```python
 import hyperspectralspy as hs
 
-cube = hs.load("example.hdr")
+cube = hs.load("path/to/sample.hdr")
 
-cube.plot.rgb()
-
-cube.statistics.mean()
-
-scores, model = cube.analysis.pca()
-
-scores.plot.rgb()
+print(cube)
+print("Shape (lines, samples, bands):", cube.shape)
+print("Wavelength range (nm):", cube.spectral_range)
+print("Data type:", cube.dtype)
+print("Metadata:", cube.metadata)
 ```
 
----
+### 3. Visualise the data
+
+```python
+# RGB composite
+fig, ax = cube.plot.rgb()
+
+# One spectral band (zero-based band index)
+fig, ax = cube.plot.band(50)
+
+# Spectrum at (row, column)
+fig, ax = cube.plot.spectrum(100, 150)
+```
+
+The plotting methods return Matplotlib figure and axes objects. You can display them
+in an interactive Python session or save them:
+
+```python
+fig.savefig("spectrum.png", dpi=300, bbox_inches="tight")
+```
+
+### 4. Run analysis
+
+```python
+# Descriptive statistics
+mean_value = cube.statistics.mean()
+std_value = cube.statistics.std()
+
+# PCA requires the [ml] extra
+pca_cube, pca_model = cube.analysis.pca(n_components=3)
+print(pca_model.explained_variance_ratio_)
+```
+
+### 5. Preprocess without modifying the original cube
+
+Most preprocessing operations return a new cube:
+
+```python
+normalised = cube.preprocess.normalize()
+cropped = normalised.preprocess.crop(
+    lines=(0, 100),
+    samples=(0, 100),
+)
+```
+
+Check the relevant method documentation for exact parameters and return values.
 
 ## Documentation
 
-Bandgap fitting options and interpretation are described in the
-[bandgap analysis guide](docs/user-guide/bandgap_analysis.md), including fixed
-fit intervals and intervals derived from a detected Tauc edge.
+Start with the [installation guide](docs/installation.md) and [quick start](docs/quickstart.md).
+The [user guide](docs/user-guide/introduction.md) covers loading, metadata, visualisation,
+preprocessing and analysis. The [API reference](docs/api/core.md) documents package
+interfaces. Scientific methods and limitations are described in the dedicated
+[bandgap](docs/user-guide/bandgap_analysis.md) and
+[thickness mapping](docs/user-guide/thickness_mapping.md) guides.
 
-The exploratory reflectance-fringe thickness estimator is described in the
-[thickness mapping guide](docs/user-guide/thickness_mapping.md).
+Build and preview the documentation locally:
 
-## Manual film masks
-
-`hyperspectralspy.utils.select_roi_mask` opens a Matplotlib window on an RGB
-image. Choose Circle, Rectangle, or Freeform, then drag over the pixels to
-include. Multiple shapes are combined. Undo removes the last shape; Reset
-clears the selection; Save ROI stores a reusable `.npz` mask; Load saved
-displays an existing mask for review; Use ROI accepts the displayed mask.
-Set `force_new=True` to disable loading a saved mask. The mask is checked
-against the RGB image dimensions before it can be reused.
-
-```python
-from hyperspectralspy.utils import select_roi_mask
-
-selection = select_roi_mask(
-    rgb_image,
-    save_path="results/film_roi_mask.npz",
-    force_new=False,
-    source_id="sample.hdr",
-)
-film_mask = selection.mask
+```bash
+python -m pip install -e ".[docs]"
+mkdocs serve
 ```
 
-The selector requires an interactive Matplotlib backend (for example Qt or
-Tk). In the CuS-ZnS workflow, set `FILM_MASK_MODE = "manual"` to use it;
-`FORCE_NEW_ROI = True` requires a new drawing. The selected mask centroid is
-the default origin for physical-coordinate ROIs.
+Then open the local URL printed by MkDocs. To check the build for broken references and
+warnings:
 
----
+```bash
+mkdocs build --strict
+```
+
+## Repository layout
+
+```text
+src/hyperspectralspy/   Installable Python package
+tests/                  Unit, integration and scientific tests
+examples/               Small examples of the public package API
+research/cus_zn/        CuS–ZnS sample-specific research workflows and configuration
+docs/                   User and developer documentation
+.github/workflows/      Continuous integration and documentation workflows
+```
+
+The CuS–ZnS scripts are research applications, not part of the installed package API.
+Run them from the repository root as described in
+[research/cus_zn/README.md](research/cus_zn/README.md).
+
+## Run the tests
+
+From the repository root, with the development and ML extras installed:
+
+```bash
+python -m pip install -e ".[dev,ml]"
+pytest
+```
+
+Useful focused commands:
+
+```bash
+pytest tests/unit
+pytest tests/integration
+pytest tests/analysis
+ruff check src tests
+black --check src tests
+```
+
+## Scientific use and limitations
+
+Bandgap estimates from reflectance use pseudo-absorbance and should be interpreted as
+pseudo-bandgap estimates, not automatically as true absorption-coefficient bandgaps.
+The reflectance-fringe thickness method is exploratory and relies on simplifying optical
+assumptions. Review the method-specific documentation and diagnostics before using
+these outputs quantitatively.
 
 ## Contributing
 
-Contributions, bug reports, feature requests, and feedback are welcome. If you're interested in improving HyperspectralSpy, please open an issue or submit a pull request.
-
----
+Bug reports, documentation improvements, examples and code contributions are welcome.
+Read [CONTRIBUTING](docs/contributing.md) before opening a pull request. Please include
+tests for behavioural changes and document scientific assumptions where relevant.
 
 ## License
 
-This project is licensed under the MIT License.
+HyperSpecPy is distributed under the MIT License. See [LICENSE](LICENSE).

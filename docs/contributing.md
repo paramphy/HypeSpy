@@ -1,157 +1,75 @@
 # Contributing
 
-Thank you for your interest in contributing to HyperspectralSpy!
+Contributions to HyperSpecPy are welcome, including bug reports, scientific validation,
+documentation, examples and code.
 
-HyperspectralSpy is an open-source project that aims to provide a modern, extensible, and scientifically rigorous framework for hyperspectral image analysis. Contributions of all kinds are welcome, including bug reports, feature requests, documentation improvements, and code contributions.
-
----
-
-## Ways to Contribute
-
-There are many ways to help improve the project.
-
-- Report bugs
-- Suggest new features
-- Improve documentation
-- Add tutorials or examples
-- Implement new algorithms
-- Improve test coverage
-- Optimize performance
-- Review pull requests
-
-Every contribution, regardless of size, helps improve the library.
-
----
-
-## Development Setup
-
-Clone the repository:
+## Development environment
 
 ```bash
-git clone https://github.com/<your_username>/HyperspectralSpy.git
-
-cd HyperspectralSpy
-```
-
-Create a virtual environment:
-
-```bash
+git clone https://github.com/paramphy/HyperSpecPy.git
+cd HyperSpecPy
 python -m venv .venv
 ```
 
-Activate it:
+Activate the environment:
 
-=== "Windows"
-
-    ```powershell
-    .venv\Scripts\activate
-    ```
-
-=== "Linux / macOS"
-
-    ```bash
-    source .venv/bin/activate
-    ```
-
-Install the package in editable mode:
-
-```bash
-pip install -e ".[dev]"
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
----
+**Linux / macOS**
+```bash
+source .venv/bin/activate
+```
 
-## Running the Tests
+Install development and machine-learning dependencies:
 
-Before submitting a pull request, ensure that all tests pass.
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,ml]"
+```
+
+## Run checks
 
 ```bash
 pytest
+ruff check src tests
+black --check src tests
 ```
 
-To check code coverage:
+To run a focused test module:
 
 ```bash
-pytest --cov=src/hyperspectralspy
+pytest tests/unit/test_cube.py
 ```
-
----
-
-## Code Style
-
-HyperspectralSpy follows a consistent coding style.
-
-Before committing changes, run:
-
-```bash
-ruff check .
-
-black .
-```
-
----
 
 ## Documentation
 
-Documentation is written using **MkDocs Material**.
-
-To preview the documentation locally:
+Documentation is written with MkDocs Material and mkdocstrings.
 
 ```bash
+python -m pip install -e ".[docs]"
 mkdocs serve
+mkdocs build --strict
 ```
 
-The documentation is automatically generated from source code docstrings wherever possible using `mkdocstrings`.
+Update the relevant user-guide or API page when public behaviour changes. Check local
+links and code examples before submitting a pull request.
 
----
+## Scientific changes
 
-## Pull Requests
+For scientific algorithms, please include:
+- A description of the physical or mathematical assumptions.
+- Tests for numerical behaviour and edge cases.
+- Units and definitions for returned quantities.
+- References where the method is based on published work.
+- A note on whether the change alters existing numerical results.
 
-When submitting a pull request:
+Avoid changing established scientific defaults as part of unrelated refactoring.
 
-- Keep changes focused on a single feature or bug fix.
-- Write clear commit messages.
-- Add tests for new functionality.
-- Update documentation where necessary.
-- Ensure all tests pass.
+## Pull requests
 
----
-
-## Reporting Bugs
-
-When reporting a bug, please include:
-
-- Python version
-- Operating system
-- HyperspectralSpy version
-- Minimal reproducible example
-- Full error message
-
----
-
-## Feature Requests
-
-Feature requests are welcome.
-
-When proposing a new feature, please describe:
-
-- The scientific problem it solves
-- Why it belongs in HyperspectralSpy
-- Any relevant literature or references
-- A possible API design (if applicable)
-
----
-
-## Community Guidelines
-
-We strive to maintain a friendly, respectful, and inclusive community.
-
-Please be constructive, respectful, and patient when interacting with other contributors.
-
----
-
-## Thank You
-
-Open-source software exists because of community contributions.
-
-Thank you for helping make HyperspectralSpy better.
+Keep pull requests focused. Include a concise description, test evidence and any relevant
+plots or numerical comparisons. Do not include raw experimental data unless it is
+appropriately licensed and necessary for the test.

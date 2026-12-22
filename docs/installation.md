@@ -1,136 +1,73 @@
 # Installation
 
-HyperspectralSpy supports **Python 3.11** and newer.
+HyperSpecPy requires Python 3.11 or newer. Use a virtual environment to isolate its
+dependencies.
 
-The library is distributed through the Python Package Index (PyPI) and can be installed using `pip`.
-
----
-
-## Requirements
-
-Before installing HyperspectralSpy, ensure that you have:
-
-- Python 3.11 or newer
-- pip
-- A virtual environment (recommended)
-
-You can verify your Python version by running:
+## Install from source
 
 ```bash
-python --version
+git clone https://github.com/paramphy/HyperSpecPy.git
+cd HyperSpecPy
+python -m venv .venv
 ```
 
----
+Activate the environment:
 
-## Create a Virtual Environment (Recommended)
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-Creating a virtual environment keeps project dependencies isolated.
+**Linux / macOS**
+```bash
+source .venv/bin/activate
+```
 
-=== "Windows"
-
-    ```powershell
-    python -m venv .venv
-
-    .venv\Scripts\activate
-    ```
-
-=== "Linux / macOS"
-
-    ```bash
-    python3 -m venv .venv
-
-    source .venv/bin/activate
-    ```
-
----
-
-## Install from PyPI
-
-Install the latest released version:
+Install the current source checkout:
 
 ```bash
-pip install hyperspectralspy
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
----
+## Optional dependency groups
 
-## Install from Source
-
-If you would like to contribute or use the latest development version:
+Install additional dependencies only when your workflow needs them:
 
 ```bash
-git clone https://github.com/<your_username>/HyperspectralSpy.git
-
-cd HyperspectralSpy
-
-pip install -e .
+python -m pip install -e ".[ml]"          # PCA, ICA, NMF, clustering and UMAP
+python -m pip install -e ".[image]"       # scikit-image and OpenCV
+python -m pip install -e ".[io]"          # h5py and tifffile
+python -m pip install -e ".[interactive]" # napari and PyQt6
+python -m pip install -e ".[dev,ml]"      # development tools and test dependencies
+python -m pip install -e ".[docs]"        # documentation tools
+python -m pip install -e ".[all]"         # all optional groups
 ```
 
-Editable installation (`-e`) allows your local code changes to be reflected immediately without reinstalling the package.
-
----
-
-## Verify the Installation
-
-Start a Python interpreter:
-
-```python
-import hyperspectralspy as hs
-
-print(hs.__version__)
-```
-
-If no errors occur, the installation was successful.
-
----
-
-## Optional Development Dependencies
-
-If you plan to contribute to HyperspectralSpy, install the development dependencies:
+## Verify the installation
 
 ```bash
-pip install -e ".[dev]"
+python -c "import hyperspectralspy as hs; print(hs.__version__)"
 ```
 
-These include tools used during development such as:
+## Install a published release
 
-- pytest
-- Ruff
-- Black
-- MkDocs
-- mkdocstrings
-
----
-
-## Troubleshooting
-
-### ImportError
-
-If Python cannot import HyperspectralSpy:
-
-- Verify that your virtual environment is activated.
-- Confirm that the package is installed using:
-
-```bash
-pip show hyperspectralspy
-```
-
----
-
-### Incorrect Python Version
-
-If multiple Python versions are installed, ensure that `pip` corresponds to the same Python interpreter:
+If a release is published on PyPI, it can be installed with:
 
 ```bash
 python -m pip install hyperspectralspy
 ```
 
----
+## Troubleshooting
 
-## Next Steps
+If imports fail, check that the virtual environment is active and that the package was
+installed with the same Python interpreter used to run your script:
 
-Once HyperspectralSpy is installed, continue with the **Quick Start** guide to load your first hyperspectral dataset and explore the core workflow.
+```bash
+python -m pip show hyperspectralspy
+python -m pip --version
+python --version
+```
 
-!!! warning
-
-    Python versions older than 3.11 are not officially supported.
+For ENVI loading errors, verify the header and binary filenames, data dimensions,
+interleave, data type, byte order and header offset.

@@ -1,9 +1,11 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
 import hyperspectralspy as hs
 
-cube = hs.load(r"tests\cube1.bil")
+cube = hs.load(Path(__file__).resolve().parents[1] / "tests" / "data" / "cube1.hdr")
 
 print("=" * 60)
 print("Cube Summary")

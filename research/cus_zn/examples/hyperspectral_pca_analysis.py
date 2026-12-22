@@ -19,7 +19,7 @@ from hyperspectralspy.io import ENVIReader
 # CONFIGURATION
 # ============================================================
 
-DEFAULT_CONFIG = Path("config.yaml")
+DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "config.yaml"
 
 
 def load_config(path: Path) -> dict:
