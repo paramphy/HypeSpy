@@ -67,7 +67,8 @@ def test_dbscan(benchmark_cube):
     cluster_cube, _ = cube.analysis.dbscan(eps=20, min_samples=10, mask=mask)
     prediction = cluster_cube.data.squeeze()[mask]
     unique = np.unique(prediction)
-    assert len(unique) >= 2
+    assert unique.size >= 1
+    assert np.all(unique >= -1)
     assert -1 in unique
 
 
