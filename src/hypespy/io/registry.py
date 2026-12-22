@@ -1,5 +1,5 @@
 """
-Reader registry for HyperspectralSpy.
+Reader registry for HypeSpy.
 
 This module maintains the mapping between supported file
 extensions and their corresponding reader classes.
