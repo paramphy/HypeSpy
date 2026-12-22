@@ -1,3 +1,3 @@
 # Core
 
-::: hyperspectralspy.core
+::: hypespy.core
