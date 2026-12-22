@@ -1,7 +1,7 @@
-"""CuS-ZnS reflectance analysis using HyperspectralSpy APIs.
+"""CuS-ZnS reflectance analysis using HypeSpy APIs.
 
 Edit the constants below to change the sample or analysis settings. Optional
-thickness mapping uses the reusable HyperspectralSpy reflectance-fringe module.
+thickness mapping uses the reusable HypeSpy reflectance-fringe module.
 """
 
 from __future__ import annotations
@@ -16,17 +16,17 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-import hyperspectralspy as hs
-from hyperspectralspy.analysis import (
+import hypespy as hs
+from hypespy.analysis import (
     bandgap_from_cube,
     detect_reflectance_fringes,
     optimize_tauc_spectrum,
     reflectance_to_pseudo_absorbance,
 )
-from hyperspectralspy.utils import select_roi_mask
-from hyperspectralspy.visualization import close_figure
-from hyperspectralspy.visualization.distribution import distribution_histogram
-from hyperspectralspy.visualization.rgb import make_rgb_image
+from hypespy.utils import select_roi_mask
+from hypespy.visualization import close_figure
+from hypespy.visualization.distribution import distribution_histogram
+from hypespy.visualization.rgb import make_rgb_image
 
 logging.basicConfig(
     level=logging.INFO,
@@ -475,7 +475,7 @@ def main(diagnostic_only=False):
         LOGGER.info("Shared initial fit range=(%.4f, %.4f) eV from film edge %.4f eV",
                     *resolved_fit_range, bandgap.metadata["detected_edge_eV"])
 
-    # Base visual products from HyperspectralSpy's plotting interface.
+    # Base visual products from HypeSpy's plotting interface.
     set_stage("visualization", "Saving calibrated RGB and reference-band images")
     rgb, _ = cube.plot.rgb(stretch=True, percentiles=(1, 99), title="Calibrated film RGB")
     save_figure(rgb, output / "sample_rgb.png")
