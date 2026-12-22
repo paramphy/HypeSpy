@@ -1,14 +1,14 @@
 import numpy as np
-import hyperspectralspy.analysis.bandgap as bandgap_module
+import hypespy.analysis.bandgap as bandgap_module
 
-from hyperspectralspy.analysis.bandgap import (
+from hypespy.analysis.bandgap import (
     bandgap_from_cube,
     edge_centered_fit_range,
     optimize_tauc_map,
     optimize_tauc_spectrum,
     tauc_transform,
 )
-from hyperspectralspy.core.cube import HyperspectralCube
+from hypespy.core.cube import HyperspectralCube
 
 
 def test_direct_tauc_transform():
