@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from hyperspectralspy.utils import load_roi_mask, mask_from_shapes, save_roi_mask
+from hypespy.utils import load_roi_mask, mask_from_shapes, save_roi_mask
 
 
 def test_mask_from_circle_rectangle_and_freeform():
