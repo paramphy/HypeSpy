@@ -1,5 +1,5 @@
 """
-Visualization module for HyperspectralSpy.
+Visualization module for HypeSpy.
 
 This module provides visualization utilities for hyperspectral data,
 including:
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 
 
 def close_figure(figure):
-    """Close a figure created by HyperspectralSpy's plotting API."""
+    """Close a figure created by HypeSpy's plotting API."""
     plt.close(figure)
 
 __all__ = [
