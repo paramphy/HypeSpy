@@ -1,12 +1,12 @@
 """
-Custom exceptions for the HyperspectralSpy IO package.
+Custom exceptions for the HypeSpy IO package.
 
 Using dedicated exceptions makes it easier for users to identify
 and handle specific errors when reading hyperspectral datasets.
 """
 
 
-class HyperspectralSpyIOError(Exception):
+class HypeSpyIOError(Exception):
     """
     Base exception for all IO-related errors.
 
@@ -17,7 +17,7 @@ class HyperspectralSpyIOError(Exception):
     pass
 
 
-class MissingFileError(HyperspectralSpyIOError):
+class MissingFileError(HypeSpyIOError):
     """
     Raised when a required file cannot be found.
 
@@ -31,7 +31,7 @@ class MissingFileError(HyperspectralSpyIOError):
     pass
 
 
-class InvalidHeaderError(HyperspectralSpyIOError):
+class InvalidHeaderError(HypeSpyIOError):
     """
     Raised when an ENVI header is malformed or missing
     required information.
@@ -47,16 +47,16 @@ class InvalidHeaderError(HyperspectralSpyIOError):
     pass
 
 
-class UnsupportedDataTypeError(HyperspectralSpyIOError):
+class UnsupportedDataTypeError(HypeSpyIOError):
     """
     Raised when an ENVI data type is not supported by
-    HyperspectralSpy.
+    HypeSpy.
     """
 
     pass
 
 
-class UnsupportedInterleaveError(HyperspectralSpyIOError):
+class UnsupportedInterleaveError(HypeSpyIOError):
     """
     Raised when an unsupported ENVI interleave format
     is encountered.
@@ -65,7 +65,7 @@ class UnsupportedInterleaveError(HyperspectralSpyIOError):
     pass
 
 
-class FileFormatError(HyperspectralSpyIOError):
+class FileFormatError(HypeSpyIOError):
     """
     Raised when the binary hyperspectral data is inconsistent
     with the information stored in the header.
