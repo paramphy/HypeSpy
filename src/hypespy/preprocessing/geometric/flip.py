@@ -6,8 +6,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import cv2
-
 if TYPE_CHECKING:
     from hypespy.core.cube import HyperspectralCube
 
@@ -49,6 +47,8 @@ def flip(
 
     >>> cube2 = cube.preprocess.flip("both")
     """
+
+    import cv2
 
     direction = direction.lower()
 
