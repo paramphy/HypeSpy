@@ -29,7 +29,7 @@ These methods return a transformed cube and the fitted scikit-learn estimator. I
 the machine-learning dependencies first:
 
 ```bash
-python -m pip install "hyperspectralspy[ml]"
+python -m pip install "hypespy[ml]"
 ```
 
 Check the input data requirements of each estimator. In particular, NMF requires
@@ -56,7 +56,7 @@ The analysis package also exposes spectral derivative and neighbour similarity u
 They can be imported directly:
 
 ```python
-from hyperspectralspy.analysis import (
+from hypespy.analysis import (
     first_derivative,
     second_derivative,
     neighbour_spectral_similarity,
