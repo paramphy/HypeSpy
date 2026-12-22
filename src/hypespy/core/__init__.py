@@ -1,5 +1,5 @@
 """
-Core data structures for HyperspectralSpy.
+Core data structures for HypeSpy.
 
 The core package contains the fundamental objects used throughout
 the library. These objects represent hyperspectral data and are
