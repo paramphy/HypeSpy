@@ -1,12 +1,12 @@
-# HyperSpecPy documentation
+# HypeSpy documentation
 
-HyperSpecPy is a Python library for loading and analysing hyperspectral image cubes.
+HypeSpy is a Python library for loading and analysing hyperspectral image cubes.
 The core data convention is `(lines, samples, bands)`, with wavelength calibration
 associated with the final spectral axis.
 
 ## Start here
 
-1. [Install HyperSpecPy](installation.md).
+1. [Install HypeSpy](installation.md).
 2. Follow the [quick start](quickstart.md) to load an ENVI dataset and inspect it.
 3. Read the [user guide](user-guide/introduction.md) for detailed workflows.
 4. Browse the [API reference](api/core.md) for classes and functions.
