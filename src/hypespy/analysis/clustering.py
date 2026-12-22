@@ -1,6 +1,6 @@
 
 """
-Clustering algorithms for HyperspectralSpy.
+Clustering algorithms for HypeSpy.
 
 Input:
     HyperspectralCube with data shape (lines, samples, bands).
@@ -28,7 +28,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core import HyperspectralCube
+    from hypespy.core import HyperspectralCube
 
 
 # ============================================================
