@@ -19,10 +19,10 @@ Examples
 
 from .core import HyperspectralCube
 from .loaders import load
-
-__version__ = "0.1.0"
+from .version import __version__
 
 __all__ = [
     "HyperspectralCube",
     "load",
+    "__version__",
 ]

@@ -47,12 +47,6 @@ def benchmark_cube(cube, labels, materials):
     """
     return cube, labels, materials
 
-@pytest.fixture(scope="session")
-def cube():
-    """
-    Load the benchmark hyperspectral cube.
-    """
-    return hs.load(HDR_FILE)
 
 @pytest.fixture
 def cube_copy(cube):
