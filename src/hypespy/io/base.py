@@ -4,7 +4,7 @@ Base classes for hyperspectral file readers.
 This module defines the abstract interface that all file readers
 must implement.
 
-Every reader in HyperspectralSpy should inherit from BaseReader
+Every reader in HypeSpy should inherit from BaseReader
 and implement the ``read()`` method.
 """
 
