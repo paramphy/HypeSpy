@@ -2,7 +2,7 @@
 
 Welcome to the User Guide.
 
-This guide explains the core concepts behind HyperspectralSpy and introduces the workflow used throughout the library.
+This guide explains the core concepts behind HypeSpy and introduces the workflow used throughout the library.
 
 Unlike the API Reference, which documents individual classes and functions, the User Guide focuses on understanding how the different components work together to solve scientific problems.
 
@@ -14,7 +14,7 @@ Traditional hyperspectral analysis often begins with large multidimensional NumP
 
 While flexible, this approach quickly becomes difficult to manage as projects grow. Image data, wavelength calibration, metadata, preprocessing history, and analysis results are frequently stored separately, making workflows harder to reproduce and maintain.
 
-HyperspectralSpy takes a different approach.
+HypeSpy takes a different approach.
 
 Instead of treating a hyperspectral dataset as a collection of arrays, the library represents it as a single scientific object.
 
@@ -28,7 +28,7 @@ The returned object contains not only the image data, but also the metadata and 
 
 ## Everything Starts with a Cube
 
-The `HyperspectralCube` is the central object in HyperspectralSpy.
+The `HyperspectralCube` is the central object in HypeSpy.
 
 Once a dataset has been loaded, almost every operation begins with the cube.
 
@@ -79,7 +79,7 @@ Interpret Results
 Save
 ```
 
-This workflow is reflected throughout the design of HyperspectralSpy.
+This workflow is reflected throughout the design of HypeSpy.
 
 ---
 
@@ -113,4 +113,4 @@ all operate on the same dataset while maintaining a consistent interface.
 
 The remainder of the User Guide explores each part of the workflow in detail.
 
-The next chapter introduces the `HyperspectralCube` and explains how it represents hyperspectral datasets within HyperspectralSpy.
+The next chapter introduces the `HyperspectralCube` and explains how it represents hyperspectral datasets within HypeSpy.
