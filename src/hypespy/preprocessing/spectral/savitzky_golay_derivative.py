@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from scipy.signal import savgol_filter
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core.cube import HyperspectralCube
+    from hypespy.core.cube import HyperspectralCube
 
 
 def savitzky_golay_derivative(
