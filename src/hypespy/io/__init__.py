@@ -1,5 +1,5 @@
 """
-HyperspectralSpy Input/Output Module
+HypeSpy Input/Output Module
 ====================================
 
 This package provides readers for supported hyperspectral data formats.
