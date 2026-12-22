@@ -1,6 +1,6 @@
 # Software architecture
 
-The installable library lives in `src/hyperspectralspy/`. Its main areas are:
+The installable library lives in `src/hypespy/`. Its main areas are:
 
 - `core/`: hyperspectral cube data model.
 - `io/`: readers, format models and IO errors.
@@ -10,7 +10,7 @@ The installable library lives in `src/hyperspectralspy/`. Its main areas are:
 - `visualization/`: plotting and image rendering.
 - `utils/`: supporting utilities.
 
-The public import remains `import hyperspectralspy as hs`. Public module names and
+The public import remains `import hypespy as hs`. Public module names and
 scientific algorithms are not being changed in this architecture pass.
 
 Research applications live outside the package in `research/<project>/`. They can depend
