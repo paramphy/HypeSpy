@@ -1,6 +1,6 @@
 
 """
-Spectral derivative analysis for HyperspectralSpy.
+Spectral derivative analysis for HypeSpy.
 
 Calculates first- and second-order spectral derivatives without
 automatically smoothing the input data.
