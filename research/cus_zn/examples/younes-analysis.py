@@ -5,8 +5,8 @@ import re
 import numpy as np
 import matplotlib.pyplot as plt
 
-from hyperspectralspy.io import ENVIReader
-from hyperspectralspy import HyperspectralCube
+from hypespy.io import ENVIReader
+from hypespy import HyperspectralCube
 
 
 # ==================================================
