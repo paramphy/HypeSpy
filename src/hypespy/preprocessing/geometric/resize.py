@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 if TYPE_CHECKING:
-    from hyperspectralspy.core.cube import HyperspectralCube
+    from hypespy.core.cube import HyperspectralCube
 
 
 _INTERPOLATION = {
