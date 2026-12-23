@@ -1,10 +1,10 @@
 # The HyperspectralCube
 
-The `HyperspectralCube` is the central object in HyperspectralSpy. Every workflow begins by loading a dataset into a cube, and almost every operation in the library is performed through this object.
+The `HyperspectralCube` is the central object in HypeSpy. Every workflow begins by loading a dataset into a cube, and almost every operation in the library is performed through this object.
 
-Rather than treating hyperspectral data as a collection of unrelated arrays, HyperspectralSpy represents the dataset as a single scientific object that combines image data, metadata, and analysis tools into a unified interface.
+Rather than treating hyperspectral data as a collection of unrelated arrays, HypeSpy represents the dataset as a single scientific object that combines image data, metadata, and analysis tools into a unified interface.
 
-If you understand the `HyperspectralCube`, you understand the design philosophy of HyperspectralSpy.
+If you understand the `HyperspectralCube`, you understand the design philosophy of HypeSpy.
 
 ---
 
@@ -74,7 +74,7 @@ Every pixel therefore contains a complete spectrum.
 Loading data creates a `HyperspectralCube`.
 
 ```python
-import hyperspectralspy as hs
+import hypespy as hs
 
 cube = hs.load("sample.hdr")
 ```
@@ -179,7 +179,7 @@ computes descriptive statistics.
 
 Notice that every operation starts from the same object.
 
-This consistency is one of the defining characteristics of HyperspectralSpy.
+This consistency is one of the defining characteristics of HypeSpy.
 
 ---
 
@@ -221,7 +221,7 @@ This provides:
 
 ---
 
-## The HyperspectralSpy Workflow
+## The HypeSpy Workflow
 
 Almost every analysis follows the same sequence.
 
@@ -253,7 +253,7 @@ Because every step operates on the same object, workflows remain consistent rega
 
 ## Best Practices
 
-The following recommendations are encouraged when working with HyperspectralSpy.
+The following recommendations are encouraged when working with HypeSpy.
 
 - Keep data inside the `HyperspectralCube` whenever possible.
 - Access metadata through the cube rather than maintaining separate variables.
@@ -267,7 +267,7 @@ Following these practices makes analyses easier to reproduce and share.
 
 ## Summary
 
-The `HyperspectralCube` is the foundation of HyperspectralSpy.
+The `HyperspectralCube` is the foundation of HypeSpy.
 
 It represents more than a multidimensional array—it is a scientific object that combines image data, metadata, visualization, preprocessing, analysis, statistics, and export capabilities within a single, coherent interface.
 

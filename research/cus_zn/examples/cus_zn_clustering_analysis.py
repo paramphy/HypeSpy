@@ -36,10 +36,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import yaml
 
-from hyperspectralspy.io import ENVIReader
-from hyperspectralspy import HyperspectralCube
+from hypespy.io import ENVIReader
+from hypespy import HyperspectralCube
 
-from hyperspectralspy.analysis.clustering import (
+from hypespy.analysis.clustering import (
     _prepare_spectra,
     minibatch_kmeans,
     kmeans,

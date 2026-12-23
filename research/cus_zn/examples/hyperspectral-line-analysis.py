@@ -9,8 +9,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
 import yaml
-from hyperspectralspy.io import ENVIReader
-from hyperspectralspy import HyperspectralCube
+from hypespy.io import ENVIReader
+from hypespy import HyperspectralCube
 
 
 CONFIG_FILE = Path(__file__).resolve().parents[1] / "config.yaml"

@@ -1,4 +1,4 @@
-Based on everything we've built over the past few weeks, here's the roadmap I would follow to take HyperspectralSpy from a working library to a polished v0.1 release.
+Based on everything we've built over the past few weeks, here's the roadmap I would follow to take HypeSpy from a working library to a polished v0.1 release.
 
 Phase 1 — Stabilize the Core (Highest Priority)
 1. Get all tests passing
@@ -150,7 +150,7 @@ Phase 6 — Package Quality
  Code of Conduct
 Phase 7 — Publish
 TestPyPI
-pip install hyperspectralspy
+pip install hypespy
 
 Verify installation.
 
@@ -224,7 +224,7 @@ Self-Driving Lab Features
  Experiment versioning
 Phase 10 — Research Applications
 
-Use HyperspectralSpy in your own research to validate it on real data.
+Use HypeSpy in your own research to validate it on real data.
 
  CZTS combinatorial thin films
  Reflection spectroscopy

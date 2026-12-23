@@ -1,13 +1,13 @@
 # Installation
 
-HyperSpecPy requires Python 3.11 or newer. Use a virtual environment to isolate its
+HypeSpy requires Python 3.11 or newer. Use a virtual environment to isolate its
 dependencies.
 
 ## Install from source
 
 ```bash
-git clone https://github.com/paramphy/HyperSpecPy.git
-cd HyperSpecPy
+git clone https://github.com/paramphy/HypeSpy.git
+cd HypeSpy
 python -m venv .venv
 ```
 
@@ -47,7 +47,7 @@ python -m pip install -e ".[all]"         # all optional groups
 ## Verify the installation
 
 ```bash
-python -c "import hyperspectralspy as hs; print(hs.__version__)"
+python -c "import hypespy as hs; print(hs.__version__)"
 ```
 
 ## Install a published release
@@ -55,7 +55,7 @@ python -c "import hyperspectralspy as hs; print(hs.__version__)"
 If a release is published on PyPI, it can be installed with:
 
 ```bash
-python -m pip install hyperspectralspy
+python -m pip install hypespy
 ```
 
 ## Troubleshooting
@@ -64,7 +64,7 @@ If imports fail, check that the virtual environment is active and that the packa
 installed with the same Python interpreter used to run your script:
 
 ```bash
-python -m pip show hyperspectralspy
+python -m pip show hypespy
 python -m pip --version
 python --version
 ```

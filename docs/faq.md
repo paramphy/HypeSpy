@@ -2,13 +2,13 @@
 
 ## What file formats are currently supported?
 
-HyperspectralSpy currently supports ENVI hyperspectral datasets.
+HypeSpy currently supports ENVI hyperspectral datasets.
 
 Support for additional formats will be added in future releases.
 
 ---
 
-## Why does HyperspectralSpy use a `HyperspectralCube` object?
+## Why does HypeSpy use a `HyperspectralCube` object?
 
 The `HyperspectralCube` combines image data, metadata, visualization, preprocessing, analysis, and statistics into a single object.
 
@@ -16,7 +16,7 @@ This makes workflows easier to understand, maintain, and reproduce.
 
 ---
 
-## Is HyperspectralSpy intended for remote sensing?
+## Is HypeSpy intended for remote sensing?
 
 Yes.
 
@@ -31,7 +31,7 @@ Although the project was originally developed with laboratory hyperspectral imag
 
 ---
 
-## Does HyperspectralSpy support machine learning?
+## Does HypeSpy support machine learning?
 
 Yes.
 
@@ -53,7 +53,7 @@ The `HyperspectralCube` is built on top of NumPy arrays, making it straightforwa
 
 Yes.
 
-HyperspectralSpy is released under the MIT License.
+HypeSpy is released under the MIT License.
 
 ---
 
@@ -67,7 +67,7 @@ See the **Contributing** page for information about development, testing, and su
 
 Please open an issue on the project's GitHub repository and include:
 
-- HyperspectralSpy version
+- HypeSpy version
 - Python version
 - Operating system
 - Minimal reproducible example
@@ -81,7 +81,7 @@ The complete API Reference is automatically generated from the source code and i
 
 ---
 
-## Is HyperspectralSpy stable?
+## Is HypeSpy stable?
 
 The project is currently under active development.
 

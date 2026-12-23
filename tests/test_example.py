@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-import hyperspectralspy as hs
+import hypespy as hs
 
 from tests.conftest import HDR_FILE, TEST_DATA
 

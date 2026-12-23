@@ -1,5 +1,5 @@
 ENVI
-description = {HyperspectralSpy Synthetic Benchmark Dataset}
+description = {HypeSpy Synthetic Benchmark Dataset}
 samples = 300
 lines = 300
 bands = 150
@@ -8,7 +8,7 @@ file type = ENVI Standard
 data type = 12
 interleave = bil
 byte order = 0
-sensor type = HyperspectralSpy Synthetic
+sensor type = HypeSpy Synthetic
 wavelength units = nm
 wavelength = {
 400.00,

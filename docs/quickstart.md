@@ -13,7 +13,7 @@ sample.bil
 ```
 
 ```python
-import hyperspectralspy as hs
+import hypespy as hs
 
 cube = hs.load("sample.hdr")
 print(cube)
@@ -56,7 +56,7 @@ These operations return new cubes; the original data is not modified.
 PCA and other scikit-learn-based analysis require the `ml` extra:
 
 ```bash
-python -m pip install "hyperspectralspy[ml]"
+python -m pip install "hypespy[ml]"
 ```
 
 ```python

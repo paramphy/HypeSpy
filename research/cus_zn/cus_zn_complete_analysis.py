@@ -12,7 +12,7 @@ from scipy.optimize import curve_fit
 from sklearn.decomposition import PCA
 from sklearn.cluster import MiniBatchKMeans
 from sklearn.metrics import silhouette_score
-from hyperspectralspy.io import ENVIReader
+from hypespy.io import ENVIReader
 
 
 def load_cfg(path):

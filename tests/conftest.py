@@ -1,13 +1,11 @@
-"""
-Shared pytest fixtures for HyperspectralSpy.
-"""
+"""Shared pytest fixtures for HypeSpy."""
 
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-import hyperspectralspy as hs
+import hypespy as hs
 
 TEST_DATA = Path(__file__).parent / "data"
 
@@ -18,40 +16,29 @@ MATERIAL_FILE = TEST_DATA / "cube1_materials.npy"
 
 @pytest.fixture(scope="session")
 def cube():
-    """
-    Load the benchmark hyperspectral cube.
-    """
+    """Load the benchmark hyperspectral cube."""
     return hs.load(HDR_FILE)
 
 
 @pytest.fixture(scope="session")
 def labels():
-    """
-    Ground-truth material labels.
-    """
+    """Ground-truth material labels."""
     return np.load(LABEL_FILE)
 
 
 @pytest.fixture(scope="session")
 def materials():
-    """
-    Ground-truth material spectra.
-    """
+    """Ground-truth material spectra."""
     return np.load(MATERIAL_FILE)
 
 
 @pytest.fixture(scope="session")
 def benchmark_cube(cube, labels, materials):
-    """
-    Complete benchmark dataset.
-    """
+    """Complete benchmark dataset."""
     return cube, labels, materials
 
 
 @pytest.fixture
 def cube_copy(cube):
-    """
-    Return a writable copy of the benchmark cube for tests
-    that modify data.
-    """
+    """Return a writable copy of the benchmark cube for tests that modify data."""
     return cube.copy()

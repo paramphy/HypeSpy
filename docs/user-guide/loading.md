@@ -1,6 +1,6 @@
 # Loading hyperspectral data
 
-HyperSpecPy currently provides an ENVI reader. An ENVI dataset is typically stored as a
+HypeSpy currently provides an ENVI reader. An ENVI dataset is typically stored as a
 header file (`.hdr`) and a binary data file (`.bil`, `.bsq` or `.bip`).
 
 ## Load a dataset
@@ -8,7 +8,7 @@ header file (`.hdr`) and a binary data file (`.bil`, `.bsq` or `.bip`).
 Use the top-level loader:
 
 ```python
-import hyperspectralspy as hs
+import hypespy as hs
 
 cube = hs.load("sample.hdr")
 ```
@@ -27,7 +27,7 @@ and be in the same directory.
 For more control over the IO layer, use `ENVIReader`:
 
 ```python
-from hyperspectralspy.io import ENVIReader
+from hypespy.io import ENVIReader
 
 reader = ENVIReader("sample.hdr")
 cube = reader.read()

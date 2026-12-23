@@ -12,7 +12,7 @@ import yaml
 from matplotlib.colors import TwoSlopeNorm
 from sklearn.decomposition import PCA
 
-from hyperspectralspy.io import ENVIReader
+from hypespy.io import ENVIReader
 
 
 # ============================================================

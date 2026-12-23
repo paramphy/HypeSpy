@@ -1,3 +1,3 @@
 # Visualization
 
-::: hyperspectralspy.visualization
+::: hypespy.visualization

@@ -1,5 +1,5 @@
 """
-Generate a synthetic hyperspectral benchmark dataset for HyperspectralSpy.
+Generate a synthetic hyperspectral benchmark dataset for HypeSpy.
 
 This script creates a deterministic hyperspectral scene suitable for:
 
@@ -19,7 +19,7 @@ cube1_rgb.png
 
 Author
 ------
-HyperspectralSpy
+HypeSpy
 """
 
 from pathlib import Path
@@ -419,7 +419,7 @@ def write_envi(
     cube.transpose(0, 2, 1).tofile(BIL_FILE)
 
     header = f"""ENVI
-description = {{HyperspectralSpy Synthetic Benchmark Dataset}}
+description = {{HypeSpy Synthetic Benchmark Dataset}}
 samples = {SAMPLES}
 lines = {LINES}
 bands = {BANDS}
@@ -428,7 +428,7 @@ file type = ENVI Standard
 data type = 12
 interleave = bil
 byte order = 0
-sensor type = HyperspectralSpy Synthetic
+sensor type = HypeSpy Synthetic
 wavelength units = nm
 wavelength = {{
 """

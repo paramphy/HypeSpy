@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from hyperspectralspy.analysis.thickness import (
+from hypespy.analysis.thickness import (
     detect_reflectance_fringes,
     estimate_thickness_from_envelope,
     estimate_thickness_map,

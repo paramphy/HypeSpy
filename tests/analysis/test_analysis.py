@@ -50,7 +50,7 @@ class TestPCA:
 
         assert isinstance(model, PCA)
 
-    @pytest.mark.parametrize("n_components", [0, -1, 100])
+    @pytest.mark.parametrize("n_components", [0, -1, 151])
     def test_invalid_n_components(
         self,
         cube,
@@ -94,12 +94,12 @@ class TestNMF:
 
     @pytest.mark.parametrize(
         "n_components",
-        [0, -1, 150 + 1],   # conceptually
+        [0, -1, 151]
     )
-    def test_invalid_n_components(cube, n_components):
+    def test_invalid_n_components(self, cube, n_components):
 
         with pytest.raises(ValueError):
-            cube.analysis.pca(n_components=n_components)
+            cube.analysis.nmf(n_components=n_components)
 
     # def test_negative_data(self, cube):
 
@@ -142,7 +142,7 @@ class TestICA:
 
         assert isinstance(model, FastICA)
 
-    @pytest.mark.parametrize("n_components", [0, -1, 100])
+    @pytest.mark.parametrize("n_components", [0, -1, 151])
     def test_invalid_n_components(
         self,
         cube,
@@ -184,7 +184,7 @@ class TestTruncatedSVD:
 
         assert isinstance(model, TruncatedSVD)
 
-    @pytest.mark.parametrize("n_components", [0, -1, 100])
+    @pytest.mark.parametrize("n_components", [0, -1, 151])
     def test_invalid_n_components(
         self,
         cube,

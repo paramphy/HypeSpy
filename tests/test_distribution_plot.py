@@ -1,6 +1,6 @@
 import numpy as np
 
-from hyperspectralspy.visualization.distribution import distribution_histogram
+from hypespy.visualization.distribution import distribution_histogram
 
 
 def test_distribution_histogram_uses_finite_values():

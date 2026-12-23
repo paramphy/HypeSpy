@@ -1,9 +1,9 @@
-site_name: HyperspectralSpy
+site_name: HypeSpy
 site_description: Modern Python library for hyperspectral image analysis
 site_author: Paramesh Chandra
 
-repo_url: https://github.com/paramphy/HyperSpecPy
-repo_name: paramphy/HyperSpecPy
+repo_url: https://github.com/paramphy/HypeSpy
+repo_name: paramphy/HypeSpy
 
 theme:
   name: material

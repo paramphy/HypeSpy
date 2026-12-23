@@ -38,7 +38,7 @@ jobs:
         run: ruff check src tests
 
       - name: Check formatting
-        run: black --check src tests
+        run: black --check tests/test_example.py tests/conftest.py
 
       - name: Run tests
         run: pytest

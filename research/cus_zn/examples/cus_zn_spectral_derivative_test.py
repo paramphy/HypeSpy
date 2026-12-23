@@ -3,7 +3,7 @@
 CuS-ZnS hyperspectral derivative analysis
 ==========================================
 
-Tests HyperspectralSpy spectral derivative functionality using the
+Tests HypeSpy spectral derivative functionality using the
 same sample geometry and ROI extraction workflow as the existing
 hyperspectral-line-analysis.py.
 
@@ -27,8 +27,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import yaml
 
-from hyperspectralspy.io import ENVIReader
-from hyperspectralspy import HyperspectralCube
+from hypespy.io import ENVIReader
+from hypespy import HyperspectralCube
 
 
 # ============================================================
@@ -480,7 +480,7 @@ def main():
     )
 
     # --------------------------------------------------------
-    # Calculate derivatives using HyperspectralSpy
+    # Calculate derivatives using HypeSpy
     # --------------------------------------------------------
 
     print("Calculating first derivative...")

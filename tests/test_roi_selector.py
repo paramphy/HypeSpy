@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from hyperspectralspy.utils import load_roi_mask, mask_from_shapes, save_roi_mask
+from hypespy.utils import load_roi_mask, mask_from_shapes, save_roi_mask
 
 
 def test_mask_from_circle_rectangle_and_freeform():
@@ -26,7 +26,7 @@ def test_saved_roi_round_trip_and_size_validation(tmp_path):
 
     loaded, metadata = load_roi_mask(path, expected_shape=(8, 9, 3))
     np.testing.assert_array_equal(loaded, mask)
-    assert metadata["shapes"] == shapes
+    assert metadata["shapes"] == [{"type": "rectangle", "bounds": [3, 2, 6, 5]}]
     assert metadata["source_id"] == "sample.hdr"
     with pytest.raises(ValueError, match="does not match"):
         load_roi_mask(path, expected_shape=(7, 9))
