@@ -1,7 +1,7 @@
 # Quick start
 
-This example demonstrates the core workflow: load an ENVI cube, inspect it, visualise
-spectral information and run basic analysis.
+This example demonstrates a basic workflow: load an ENVI cube, inspect it, visualise
+spectral information and run analysis.
 
 ## Load a dataset
 
@@ -42,14 +42,12 @@ std = cube.statistics.std()
 ## Preprocess
 
 ```python
-normalised = cube.preprocess.normalize()
+normalised = cube.preprocess.normalize(method="minmax")
 cropped = normalised.preprocess.crop(
     lines=(0, 100),
     samples=(0, 100),
 )
 ```
-
-These operations return new cubes; the original data is not modified.
 
 ## Run PCA
 
@@ -64,5 +62,22 @@ pca_cube, model = cube.analysis.pca(n_components=3)
 print(model.explained_variance_ratio_)
 ```
 
-Continue to the [user guide](user-guide/introduction.md) for more detail on loading,
-metadata, preprocessing, visualisation and scientific analysis.
+## Estimate a bandgap
+
+Tauc-style fitting is available through the analysis interface. Reflection mode returns
+a pseudo-bandgap based on pseudo-absorbance:
+
+```python
+bandgap = cube.analysis.bandgap(
+    method="reflection",
+    transition="direct_allowed",
+    fit_range_eV=(2.0, 3.0),
+)
+```
+
+Inspect the returned `bandgap.bandgap_eV`, `bandgap.r_squared` and
+`bandgap.accepted_mask`. Read the full
+[bandgap analysis guide](user-guide/bandgap_analysis.md) before interpreting the
+estimate physically.
+
+Continue to the [user guide](user-guide/introduction.md) for more detail.
