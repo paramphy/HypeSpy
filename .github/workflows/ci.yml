@@ -46,5 +46,10 @@ jobs:
       - name: Validate distribution metadata
         run: twine check dist/*
 
+      - name: Smoke-test built wheel imports
+        run: |
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          python -c "import hypespy; import hyperspectralspy; assert hypespy.load is hyperspectralspy.load"
+
       - name: Run tests
         run: pytest
