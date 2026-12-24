@@ -40,5 +40,11 @@ jobs:
       - name: Check formatting
         run: black --check tests/test_example.py tests/conftest.py
 
+      - name: Build source and wheel distributions
+        run: python -m build
+
+      - name: Validate distribution metadata
+        run: twine check dist/*
+
       - name: Run tests
         run: pytest
