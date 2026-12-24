@@ -82,7 +82,25 @@ docs = [
 ]
 
 all = [
-    "hypespy[image,ml,interactive,io,dev,docs]"
+    "scikit-image>=0.24",
+    "opencv-python>=4.10",
+    "scikit-learn>=1.5",
+    "umap-learn>=0.5",
+    "napari>=0.5",
+    "pyqt6>=6.7",
+    "h5py>=3.11",
+    "tifffile>=2024.7",
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "black>=24.4",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "build>=1.2",
+    "twine>=5.1",
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.25",
+    "pymdown-extensions>=10",
 ]
 
 [project.urls]
