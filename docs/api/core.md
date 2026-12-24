@@ -1,3 +1,5 @@
-# Core
+# Core API
 
-::: hypespy.core
+The core module contains the `HyperspectralCube` data model.
+
+::: hypespy.core.cube.HyperspectralCube

@@ -1,5 +1,5 @@
 site_name: HypeSpy
-site_description: Modern Python library for hyperspectral image analysis
+site_description: Python tools for reproducible hyperspectral image analysis
 site_author: Paramesh Chandra
 
 repo_url: https://github.com/paramphy/HypeSpy
@@ -7,7 +7,6 @@ repo_name: paramphy/HypeSpy
 
 theme:
   name: material
-
   features:
     - navigation.tabs
     - navigation.sections
@@ -48,11 +47,9 @@ plugins:
 nav:
   - Home: index.md
   - Architecture: architecture.md
-
   - Getting Started:
       - Installation: installation.md
       - Quick Start: quickstart.md
-
   - User Guide:
       - Introduction: user-guide/introduction.md
       - The HyperspectralCube: user-guide/hyperspectralcube.md
@@ -61,18 +58,17 @@ nav:
       - Visualization: user-guide/visualization.md
       - Preprocessing: user-guide/preprocessing.md
       - Analysis: user-guide/analysis.md
+      - Bandgap Analysis: user-guide/bandgap_analysis.md
       - Thickness Mapping: user-guide/thickness_mapping.md
       - Statistics: user-guide/statistics.md
       - Saving Data: user-guide/saving.md
       - Best Practices: user-guide/best-practices.md
-
   - API Reference:
       - Core: api/core.md
       - IO: api/io.md
       - Analysis: api/analysis.md
       - Preprocessing: api/preprocessing.md
       - Visualization: api/visualization.md
-
   - Community:
       - Contributing: contributing.md
       - FAQ: faq.md

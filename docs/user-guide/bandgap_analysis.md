@@ -1,15 +1,92 @@
-﻿# Bandgap analysis
+# Bandgap analysis
 
-`HyperspectralCube.analysis.bandgap()` performs pixelwise Tauc-style fitting and returns a `BandgapResult` containing the bandgap map, R-squared, slope and intercept, RMSE, fit-point count, acceptance mask, and optimised fit-window maps. The package-level equivalent is `bandgap_from_cube(cube, ...)`.
+HypeSpy provides pixelwise Tauc-style optical bandgap fitting through
+`cube.analysis.bandgap()`. It returns a `BandgapResult` containing the fitted
+bandgap map, fit-quality maps and diagnostics. The standalone function
+`bandgap_from_cube(cube, ...)` provides the same calculation.
 
-## Select a fit-window method
+> **Important:** reflectance mode uses pseudo-absorbance and returns a
+> pseudo-bandgap. It is not automatically equivalent to a bandgap derived from a
+> measured absorption coefficient. Treat the output as an optical estimate and
+> validate it against independent measurements where possible.
 
-The optimiser keeps the fit-window width fixed while it shifts the midpoint to maximise R-squared. Choose its starting interval in either of two ways:
+## 1. Physical and numerical basis
 
-- **Manual interval:** pass two increasing photon energies in eV, such as `fit_range_eV=(2.25, 2.75)`. This keeps the previous fixed-range workflow.
-- **Detected-edge interval:** pass `fit_range_eV=None` (the package default). HypeSpy detects the strongest positive slope in a smoothed Tauc spectrum, then starts with an interval extending 30% of the detected edge energy on either side. Set `edge_window_fraction` to change the fraction and `edge_search_range_eV=(low, high)` to constrain the edge search.
+Photon energy is calculated from wavelength using
 
-Detected-edge example:
+```
+E (eV) = 1239.841984 / wavelength (nm)
+```
+
+The allowed-transition Tauc ordinate is formed from the selected optical quantity:
+
+- `direct_allowed`: `(alpha * E)^2`
+- `indirect_allowed`: `sqrt(alpha * E)`
+
+Here, `alpha` is an absorption coefficient for transmission mode and a
+pseudo-absorbance-derived quantity for reflection mode. The fitted linear region is
+extrapolated to the energy axis; its intercept gives the fitted `Eg`.
+
+## 2. Reflection and transmission modes
+
+### Reflection
+
+Reflection mode transforms reflectance using `-log10(R)` before the Tauc transform.
+It does not calculate a true absorption coefficient. The resulting value should be
+reported as a **reflectance-derived pseudo-bandgap**.
+
+```python
+result = cube.analysis.bandgap(
+    method="reflection",
+    transition="direct_allowed",
+    fit_range_eV=(2.0, 3.0),
+)
+```
+
+Ensure reflectance is on a physically meaningful scale and that invalid, saturated or
+near-zero values have been handled appropriately before fitting.
+
+### Transmission
+
+Transmission mode uses the Beer–Lambert expression `alpha = -ln(T) / d` and requires
+the film thickness:
+
+```python
+result = cube.analysis.bandgap(
+    method="transmission",
+    thickness_nm=92,
+    transition="direct_allowed",
+    fit_range_eV=(2.0, 3.0),
+)
+```
+
+The estimate can be biased by substrate/interface reflection, scattering, interference,
+nonuniform thickness and departures from the assumptions of Beer–Lambert attenuation.
+Use an appropriate optical correction model when those effects are significant.
+
+## 3. Select the initial fit window
+
+The optimiser keeps the fit-window width fixed while shifting its midpoint to improve
+the fit. There are two ways to set the starting interval.
+
+### Manual interval
+
+Pass two increasing photon energies in eV:
+
+```python
+result = cube.analysis.bandgap(
+    method="reflection",
+    transition="direct_allowed",
+    fit_range_eV=(2.25, 2.75),
+)
+```
+
+### Automatically detected edge
+
+Set `fit_range_eV=None` (the default). HypeSpy detects the strongest positive slope
+in a smoothed Tauc spectrum, then creates a starting interval extending
+`edge_window_fraction` of the detected edge energy on either side. The edge search
+can be constrained to an energy interval:
 
 ```python
 result = cube.analysis.bandgap(
@@ -23,27 +100,16 @@ print(result.metadata["detected_edge_eV"])
 print(result.metadata["fit_range_eV"])
 ```
 
-Manual example:
+The detected edge is a starting-window heuristic, not a physical bandgap result.
+Inspect the selected fit interval and the corresponding Tauc curve.
+
+## 4. Pixelwise fitting and acceptance
 
 ```python
 result = cube.analysis.bandgap(
     method="reflection",
     transition="direct_allowed",
-    fit_range_eV=(2.25, 2.75),
-)
-```
-
-For the standalone CuS-ZnS workflow, set `TAUC_FIT_RANGE_MODE` near the top of `cus_zn_analysis_hypespy_only.py` to `"auto_edge"` or `"manual"`. Automatic mode detects one starting edge from the film-wide mean pseudo-absorbance and shares its initial fit range between the ROI fits and pixelwise map. Manual mode shares `TAUC_MANUAL_FIT_RANGE_EV` between them. Each ROI or pixel then optimises its own window midpoint against its own spectrum. The selected mode and resolved shared range are recorded in the analysis settings and summaries.
-
-For a single ROI spectrum, `optimize_tauc_spectrum()` uses the corresponding `initial_fit_range_eV` argument: pass `(low, high)` for manual mode or `None` for edge-centred mode. It detects and reports an edge for diagnostics in both modes, but the detected edge only determines the initial interval when no manual range is supplied.
-
-## Pixelwise analysis example
-
-```python
-result = cube.analysis.bandgap(
-    method="reflection",                 # or "transmission"
-    transition="direct_allowed",        # or "indirect_allowed"
-    fit_range_eV=(2.0, 3.0),             # explicit manual interval; None uses edge-centred
+    fit_range_eV=(2.0, 3.0),
     max_midpoint_shift_eV=0.20,
     midpoint_step_eV=0.05,
     min_step_eV=0.0125,
@@ -57,29 +123,93 @@ r_squared_map = result.r_squared
 accepted_pixels = result.accepted_mask
 ```
 
-For transmission, supply `thickness_nm`:
+The optimiser independently shifts the fit-window midpoint for each pixel. It seeks a
+finite, positive-slope fit with positive `Eg`, then maximises R-squared and uses RMSE
+to break ties. Plausible bandgap bounds and the minimum R-squared are final acceptance
+criteria; they are not used to steer the search.
+
+If the initial interval has no physically eligible fit, the optimiser scans the allowed
+midpoint range to look for a usable interval before refinement. If no valid candidate
+is found, the selected bandgap and slope are reported as NaN rather than returning a
+negative bandgap as a physical result.
+
+## 5. Result fields and diagnostics
+
+The `BandgapResult` includes:
+
+| Field | Meaning |
+|---|---|
+| `bandgap_eV` | Selected bandgap estimate in eV; NaN where no physical fit is selected |
+| `r_squared` | Coefficient of determination for the selected linear fit |
+| `slope`, `intercept` | Linear-fit coefficients |
+| `rmse` | Root-mean-square residual of the selected fit |
+| `fit_points` | Number of finite points used in the fit |
+| `accepted_mask` | Pixels satisfying the configured acceptance criteria |
+| `fit_min_eV`, `fit_max_eV` | Selected fit-window boundaries |
+| `midpoint_eV`, `midpoint_shift_eV` | Selected window midpoint and its shift from the initial midpoint |
+| `energy_eV` | Photon-energy axis |
+| `tauc_cube` | Tauc-transformed spectral data |
+| `metadata` | Method, transition and fit-window configuration/diagnostics |
+
+The ROI-level spectrum optimiser also records the tested candidate windows and local
+stability information. A finite local bandgap span can coexist with a rejected best fit;
+it is a diagnostic and does not override `best_fit_accepted`.
+
+## 6. Inspect the maps and representative spectra
 
 ```python
-result = cube.analysis.bandgap(
-    method="transmission",
-    thickness_nm=92,
-    transition="direct_allowed",
-    fit_range_eV=(2.0, 3.0),
+fig, ax = cube.plot.map(
+    result.bandgap_eV,
+    cbar_label="Pseudo-bandgap (eV)",
 )
+fig.savefig("bandgap_map.png", dpi=300, bbox_inches="tight")
+
+fig, ax = cube.plot.map(
+    result.r_squared,
+    cbar_label="R-squared",
+)
+fig.savefig("bandgap_r_squared.png", dpi=300, bbox_inches="tight")
+
+fig, ax = cube.plot.map(
+    result.accepted_mask.astype(float),
+    cbar_label="Accepted pixel (1 = yes)",
+)
+fig.savefig("bandgap_acceptance.png", dpi=300, bbox_inches="tight")
 ```
 
-If the initial window produces an invalid fit, the optimiser scans the allowed midpoint range at the coarser of the configured initial and minimum steps, looking for a finite, positive-slope fit with Eg above zero. It then resumes midpoint refinement there. If no such window exists, the selected Eg and slope are reported as NaN instead of returning negative values as bandgap results.
+Also inspect representative spectra and their selected Tauc fit windows. A high
+R-squared alone does not establish that the fitted interval represents a physically
+meaningful absorption edge. Check spatial patterns, fit-point counts, residuals and
+whether the fitted interval is appropriate across compositionally different regions.
 
-The ROI `local_bandgap_span_eV` measures the spread among nearby finite, positive-slope fits. It is reported independently of the configured plausible-Eg bounds: a span can be finite even when `best_fit_accepted` is false because the fitted Eg is outside those bounds. A NaN span means fewer than two qualifying nearby fits were available.
+## 7. CuS–ZnS workflow integration
 
-## Interpretation
+The repository's standalone CuS–ZnS script supports two initial-window modes. Set
+`TAUC_FIT_RANGE_MODE` to `"auto_edge"` or `"manual"` in
+`research/cus_zn/cus_zn_analysis_hypespy_only.py`.
 
-- Reflection uses `-log10(R)` as a pseudo-absorbance. Its Tauc result is a **pseudo-bandgap**, not a true absorption-coefficient bandgap.
-- Transmission uses Beer-Lambert `alpha = -ln(T)/d` and requires film thickness. It is an optical estimate; substrate/interface reflection and scattering corrections may be needed.
-- In detected-edge mode, the starting interval is based on the strongest positive gradient inside the optional edge-search range. It may extend outside the measured energy range; fits use only measured finite points inside the interval.
-- The optimiser keeps the interval width fixed and independently shifts its midpoint for each ROI or pixel. It prefers positive-slope, positive-Eg fits, then maximises R-squared and uses RMSE to break ties. Plausible-Eg bounds and the minimum R-squared remain final acceptance criteria.
-- Negative slopes and nonpositive Eg values can appear in the tested-window diagnostics only as invalid trials; selected fit outputs report NaN for them. The initial midpoint step should be larger than or equal to the minimum step to allow multiple refinement scales.
-- No smoothing is applied to the spectra used in regression.
-- A high R-squared alone does not establish that the fitted region is a physically meaningful absorption edge. Inspect representative Tauc curves and fit-window maps before interpreting results.
+- Automatic mode detects a starting edge from the film-wide mean pseudo-absorbance and
+  shares the resolved initial interval between ROI fits and the pixelwise map.
+- Manual mode uses `TAUC_MANUAL_FIT_RANGE_EV` as the shared initial interval.
 
-The module returns arrays only; it does not perform file export or plotting. Those remain application-level responsibilities.
+Each ROI or pixel then optimises its own window midpoint against its own spectrum. The
+chosen mode and resolved interval are recorded in the workflow settings and summaries.
+For a single ROI spectrum, `optimize_tauc_spectrum()` accepts
+`initial_fit_range_eV=(low, high)` for manual mode or `None` for edge-centred mode.
+
+## 8. Limitations and reporting recommendations
+
+- Reflection mode is pseudo-absorbance based; label its output as a pseudo-bandgap.
+- Transmission mode depends on film thickness and Beer–Lambert assumptions.
+- No smoothing is applied to the spectra used in the linear regression itself.
+- Edge detection uses a smoothed Tauc spectrum only to select an initial interval.
+- The automatically detected edge may yield a starting interval partly outside the
+  measured energy range; only measured finite points are fitted.
+- Different transitions and fit windows can produce different estimates. Report the
+  transition model and fitting interval.
+- A high R-squared is not proof of a correct physical model.
+- Compare with independent optical or structural measurements where possible.
+
+For reproducible reporting, include the measurement mode, transition, thickness where
+applicable, wavelength/energy range, fit-window mode, acceptance criteria and diagnostic
+maps alongside the numerical bandgap result.
