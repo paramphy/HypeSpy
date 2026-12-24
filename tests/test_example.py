@@ -38,3 +38,10 @@ def test_load_accepts_binary_path():
 def test_benchmark_files_are_present():
     assert Path(HDR_FILE).is_file()
     assert (TEST_DATA / "cube1.bil").is_file()
+
+
+def test_legacy_import_alias_remains_available():
+    import hyperspectralspy as legacy_hs
+
+    assert legacy_hs.load is hs.load
+    assert legacy_hs.HyperspectralCube is hs.HyperspectralCube
