@@ -3,7 +3,29 @@
 HypeSpy requires Python 3.11 or newer. Use a virtual environment to isolate its
 dependencies.
 
+## Install from PyPI
+
+Once the first release is published, install the core package with:
+
+```bash
+python -m pip install --upgrade hypespy
+```
+
+Install optional features with extras:
+
+```bash
+python -m pip install "hypespy[ml]"
+python -m pip install "hypespy[image]"
+python -m pip install "hypespy[io]"
+python -m pip install "hypespy[interactive]"
+```
+
+The `all` extra installs all optional groups, including development and documentation
+tools. It is large and is generally not recommended for normal users.
+
 ## Install from source
+
+To use the latest repository state before a PyPI release, clone the source:
 
 ```bash
 git clone https://github.com/paramphy/HypeSpy.git
@@ -14,35 +36,41 @@ python -m venv .venv
 Activate the environment:
 
 **Windows PowerShell**
+
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS**
+
 ```bash
 source .venv/bin/activate
 ```
 
-Install the current source checkout:
+Install the package:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -e .
+python -m pip install .
+```
+
+For development, use editable installation:
+
+```bash
+python -m pip install -e ".[dev,ml]"
 ```
 
 ## Optional dependency groups
 
-Install additional dependencies only when your workflow needs them:
-
-```bash
-python -m pip install -e ".[ml]"          # PCA, ICA, NMF, clustering and UMAP
-python -m pip install -e ".[image]"       # scikit-image and OpenCV
-python -m pip install -e ".[io]"          # h5py and tifffile
-python -m pip install -e ".[interactive]" # napari and PyQt6
-python -m pip install -e ".[dev,ml]"      # development tools and test dependencies
-python -m pip install -e ".[docs]"        # documentation tools
-python -m pip install -e ".[all]"         # all optional groups
-```
+| Extra | Adds |
+|---|---|
+| `ml` | scikit-learn and UMAP for decomposition and clustering |
+| `image` | scikit-image and OpenCV |
+| `io` | h5py and tifffile |
+| `interactive` | napari and PyQt6 |
+| `dev` | pytest, coverage, Ruff, Black, mypy, build and twine |
+| `docs` | MkDocs, Material theme, mkdocstrings and Markdown extensions |
+| `all` | All optional groups |
 
 ## Verify the installation
 
@@ -50,18 +78,10 @@ python -m pip install -e ".[all]"         # all optional groups
 python -c "import hypespy as hs; print(hs.__version__)"
 ```
 
-## Install a published release
-
-If a release is published on PyPI, it can be installed with:
-
-```bash
-python -m pip install hypespy
-```
-
 ## Troubleshooting
 
-If imports fail, check that the virtual environment is active and that the package was
-installed with the same Python interpreter used to run your script:
+Check that the environment is active and that installation and execution use the same
+Python interpreter:
 
 ```bash
 python -m pip show hypespy
@@ -69,5 +89,8 @@ python -m pip --version
 python --version
 ```
 
-For ENVI loading errors, verify the header and binary filenames, data dimensions,
-interleave, data type, byte order and header offset.
+For ENVI loading errors, verify the header and binary filenames, dimensions, interleave,
+data type, byte order and header offset.
+
+> **Release status:** the repository is being prepared for its first PyPI upload.
+> Until the release is published, use the source-install instructions above.
