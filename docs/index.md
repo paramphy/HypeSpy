@@ -1,40 +1,43 @@
 # HypeSpy documentation
 
-HypeSpy is a Python library for loading and analysing hyperspectral image cubes.
-The core data convention is `(lines, samples, bands)`, with wavelength calibration
-associated with the final spectral axis.
+HypeSpy is a Python library for loading, visualising, preprocessing and analysing
+hyperspectral image cubes. Its central data convention is `(lines, samples, bands)`,
+with wavelength calibration associated with the final spectral axis.
 
 ## Start here
 
 1. [Install HypeSpy](installation.md).
-2. Follow the [quick start](quickstart.md) to load an ENVI dataset and inspect it.
+2. Follow the [quick start](quickstart.md) to load an ENVI dataset.
 3. Read the [user guide](user-guide/introduction.md) for detailed workflows.
 4. Browse the [API reference](api/core.md) for classes and functions.
 
-## Current capabilities
+## Capabilities
 
 - ENVI hyperspectral data loading (BIL, BSQ and BIP).
 - Cube inspection, metadata access and visualisation.
 - Spectral and spatial preprocessing.
-- Statistics, dimensionality reduction and clustering.
-- Spectral derivatives and similarity analysis.
-- Tauc-style optical bandgap fitting.
+- Descriptive statistics and dimensionality reduction.
+- Clustering, spectral derivatives and spectral similarity.
+- Pixelwise Tauc-style optical bandgap fitting.
 - Exploratory reflectance-fringe thickness estimation.
 
-Machine-learning methods require the `ml` optional dependency group. See
-[installation](installation.md) for all extras.
+Machine-learning, image-processing, interactive-visualisation and additional IO
+dependencies are optional. See [installation](installation.md) for the available extras.
 
 ## Scientific guides
 
-The [bandgap guide](user-guide/bandgap_analysis.md) explains fit-window selection,
-acceptance criteria and interpretation. The [thickness mapping guide](user-guide/thickness_mapping.md)
-describes the fringe-spacing assumptions and diagnostics.
+- [Bandgap analysis](user-guide/bandgap_analysis.md): Tauc transforms, reflection and
+  transmission modes, fit-window selection, pixelwise optimisation and diagnostics.
+- [Thickness mapping](user-guide/thickness_mapping.md): reflectance-fringe assumptions,
+  extrema detection and confidence/validity diagnostics.
+- [Best practices](user-guide/best-practices.md): calibration, masks, reproducibility
+  and physical interpretation.
 
 ## Project status
 
-The package is pre-alpha and under active development. APIs and analysis options may
-change. Scientific outputs should be checked against diagnostics and, where possible,
-independent measurements.
+HypeSpy is an early-stage scientific Python package. The API and analysis options may
+change before a stable release. Inspect diagnostics and validate scientific outputs
+against independent measurements where possible.
 
 ## Development
 
