@@ -1,31 +1,63 @@
-# Saving data
+# Saving data and analysis results
 
-The cube exposes a `save()` method for exporting data. The available output options
-depend on the installed version and supported writer implementations. Check the method
-signature in your installed version before relying on a particular file format.
+Analysis methods return NumPy arrays or result objects. Save the numerical arrays and
+the metadata needed to interpret them using standard Python tools.
 
 ## Save a processed cube
 
-```python
-processed = cube.preprocess.normalize()
-processed.save("results/normalised_cube")
-```
-
-Use a descriptive output path and keep the original source data unchanged. For
-reproducibility, also save the analysis parameters and any masks or calibration values
-used by your workflow.
-
-## Save numerical results and figures
-
-Analysis methods may return NumPy arrays or result objects. These can be exported with
-standard Python tools:
+The underlying cube data can be exported with NumPy:
 
 ```python
 import numpy as np
 
-np.save("results/bandgap_map.npy", result.bandgap_eV)
-fig.savefig("results/bandgap_map.png", dpi=300, bbox_inches="tight")
+np.save("processed_data.npy", processed.data)
+if processed.wavelengths is not None:
+    np.save("wavelengths_nm.npy", processed.wavelengths)
 ```
 
-For tables, use pandas or the Python CSV module. Keep units and processing settings with
-the exported result so the data can be interpreted later.
+Keep the source ENVI header and binary data with the exported arrays when those files
+are needed to reconstruct the original acquisition context. Record any preprocessing
+parameters separately.
+
+## Save bandgap results
+
+```python
+import numpy as np
+
+np.savez_compressed(
+    "bandgap_results.npz",
+    bandgap_eV=result.bandgap_eV,
+    r_squared=result.r_squared,
+    slope=result.slope,
+    intercept=result.intercept,
+    rmse=result.rmse,
+    fit_points=result.fit_points,
+    accepted_mask=result.accepted_mask,
+    fit_min_eV=result.fit_min_eV,
+    fit_max_eV=result.fit_max_eV,
+)
+```
+
+Store `result.metadata` in a JSON or YAML sidecar after converting any NumPy scalar
+values to native Python types.
+
+## Save figures
+
+Plot methods return Matplotlib figures:
+
+```python
+fig, ax = cube.plot.band(50)
+fig.savefig("band_050.png", dpi=300, bbox_inches="tight")
+```
+
+## Reproducibility checklist
+
+For each exported result, retain:
+
+- source dataset identifier and file names;
+- HypeSpy, Python and dependency versions;
+- wavelength calibration and units;
+- preprocessing parameters;
+- masks and ROI coordinates;
+- analysis mode, fit range and thresholds;
+- units, interpretation and known limitations.
